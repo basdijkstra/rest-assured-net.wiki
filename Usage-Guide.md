@@ -126,3 +126,54 @@ When the expected value is supplied as an NHamcrest matcher, ...
 
 MORE EXAMPLES AND EXPLANATION WILL BE ADDED HERE SOON.
 
+# Request specification
+## Header values
+
+**Custom headers and their values**
+```csharp
+[Test]
+public void HeaderWithASingleValueCanBeSupplied()
+{
+    Given()
+    .Header("my_header", "my_header_value")
+    .When()
+    .Get("http://localhost:9876/single-header-value")
+    .Then()
+    .StatusCode(200);
+}
+```
+
+**Content-Type header and content encoding**
+```csharp
+    Given()
+    .ContentType("application/xml")
+    .ContentEncoding(Encoding.ASCII)
+```
+
+**Accept header**
+```csharp
+    Given()
+    .Accept("application/xml")
+```
+
+## Authorization details
+
+**Basic authorization**
+```csharp
+[Test]
+public void HeaderWithASingleValueCanBeSupplied()
+{
+    Given()
+    .BasicAuth("username", "password")
+    .When()
+    .Get("http://localhost:9876/basic-auth")
+    .Then()
+    .StatusCode(200);
+}
+```
+
+**OAuth2 tokens**
+```csharp
+    Given()
+    .OAuth2("this_is_my_token")
+```
