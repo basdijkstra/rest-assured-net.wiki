@@ -177,3 +177,27 @@ public void HeaderWithASingleValueCanBeSupplied()
     Given()
     .OAuth2("this_is_my_token")
 ```
+
+## Payload
+
+**Payload as a plaintext string**
+```csharp
+[Test]
+public void PlaintextRequestBodyCanBeSupplied()
+{
+    Given()
+    .Body("Here's a plaintext request body.")
+    .When()
+    .Post("http://localhost:9876/plaintext-request-body")
+    .Then()
+    .StatusCode(201);
+}
+```
+
+**Payload as a JSON string**
+```csharp
+    Given()
+    .Body("{\"id\": 1, \"user\": \"John Doe\"}")
+```
+
+A riche set of usage examples can be found in [the RestAssured.Net.Tests project](https://github.com/basdijkstra/rest-assured-net/tree/main/RestAssured.Net.Tests). These examples double as acceptance tests for the library.
