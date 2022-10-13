@@ -2,7 +2,8 @@ Welcome to the RestAssured.Net usage guide. RestAssured.Net is an idiomatic port
 
 Below you can find a long list of examples on how to use RestAssured.Net to write readable tests for your HTTP APIs.
 
-# Checking response status codes
+# Response verification
+## HTTP status codes
 Checking the HTTP status code of your responses can be done in several ways.
 
 **By specifying the expected status code as as integer**
@@ -28,7 +29,7 @@ public void StatusCodeIndicatingSuccessCanBeVerifiedAsInteger()
     .StatusCode(NHamcrest.Is.EqualTo(200));
 ```
 
-# Checking response header values
+## Header values
 **By specifying the expected header value as a string**
 ```csharp
 [Test]
@@ -51,7 +52,7 @@ public void MultipleResponseHeadersCanBeVerified()
     .Header("custom_header_name", NHamcrest.Contains.String("tom_header_val"));
 ```
 
-# Checking the response Content-Type header
+## The Content-Type header
 **By specifying the expected value as a string**
 ```csharp
 [Test]
@@ -70,3 +71,58 @@ public void ResponseContentTypeHeaderCanBeVerified()
 ```csharp
     .ContentType(NHamcrest.Contains.String("something"));
 ```
+
+## Response body (elements)
+You can check the entire response body as a plaintext string. JSON strings work as well.
+
+**By specifying the expected body as a string**
+```csharp
+[Test]
+public void JsonStringResponseBodyCanBeVerified()
+{
+    Given()
+    .When()
+    .Get("http://localhost:9876/plaintext-response-body")
+    .Then()
+    .StatusCode(200)
+    .Body("{\"id\": 1, \"user\": \"John Doe\"}");
+}
+```
+
+**Using an NHamcrest matcher**
+```csharp
+    .Body(NHamcrest.Contains.String("John Doe"));
+```
+
+You can also select individual elements using a JsonPath expression. RestAssured.NET uses [Json.NET](https://www.newtonsoft.com/json/help/html/QueryJsonSelectTokenJsonPath.htm) to evaluate these expressions.
+
+When the expected value is supplied as a string, integer or boolean, the value of the first element occurrence matching the JsonPath expression will be compared to it. An exception of type `RestAssuredNet.RA.Exceptions.AssertionException` will be thrown when evaluating the JsonPath expression does not yield any results.
+
+**Verifying string values**
+```csharp
+[Test]
+public void JsonResponseBodyElementStringValueCanBeVerified()
+{
+    Given()
+    .When()
+    .Get("http://localhost:9876/json-response-body")
+    .Then()
+    .StatusCode(200)
+    .Body("$.Places[0].Name", "Sun City");
+}
+```
+
+**Verifying integer values**
+```csharp
+    .Body("$.Places[0].Inhabitants", 100000);
+```
+
+**Verifying boolean values**
+```csharp
+    .Body("$.Places[1].IsCapital", false);
+````
+
+When the expected value is supplied as an NHamcrest matcher, ...
+
+MORE EXAMPLES AND EXPLANATION WILL BE ADDED HERE SOON.
+
