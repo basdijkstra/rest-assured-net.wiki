@@ -20,28 +20,12 @@ public void StatusCodeIndicatingSuccessCanBeVerifiedAsInteger()
 
 **By specifying the expected status code as an `HttpStatusCode` value**
 ```csharp
-[Test]
-public void StatusCodeIndicatingSuccessCanBeVerifiedAsHttpStatusCode()
-{
-    Given()
-    .When()
-    .Get("http://localhost:9876/http-status-code-ok")
-    .Then()
     .StatusCode(HttpStatusCode.OK);
-}
 ```
 
 **Using an NHamcrest matcher**
 ```csharp
-[Test]
-public void StatusCodeIndicatingSuccessCanBeVerifiedUsingNHamcrestEqualToMatcher()
-{
-    Given()
-    .When()
-    .Get("http://localhost:9876/http-status-code-ok")
-    .Then()
     .StatusCode(NHamcrest.Is.EqualTo(200));
-}
 ```
 
 # Checking response header values
@@ -64,19 +48,10 @@ public void MultipleResponseHeadersCanBeVerified()
 
 **Using an NHamcrest matcher**
 ```csharp
-[Test]
-public void SingleResponseHeaderCanBeVerifiedUsingNHamcrestMatcher()
-{
-    Given()
-    .When()
-    .Get("http://localhost:9876/custom-response-header")
-    .Then()
-    .StatusCode(200)
     .Header("custom_header_name", NHamcrest.Contains.String("tom_header_val"));
-}
 ```
 
-# Checking response Content-Type header
+# Checking the response Content-Type header
 **By specifying the expected value as a string**
 ```csharp
 [Test]
@@ -93,14 +68,5 @@ public void ResponseContentTypeHeaderCanBeVerified()
 
 **Using an NHamcrest matcher**
 ```csharp
-[Test]
-public void ResponseContentTypeHeaderCanBeVerifiedUsingNHamcrestMatcher()
-{
-    Given()
-    .When()
-    .Get("http://localhost:9876/custom-response-content-type-header")
-    .Then()
-    .StatusCode(200)
     .ContentType(NHamcrest.Contains.String("something"));
-}
 ```
