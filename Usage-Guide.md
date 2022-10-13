@@ -1,11 +1,9 @@
 Welcome to the RestAssured.Net usage guide. RestAssured.Net is an idiomatic port of [REST Assured for Java](https://rest-assured.io) and brings the power of REST Assured to the C# .NET ecosystem.
 
-# Contents
-
-## Checking response status codes
+# Checking response status codes
 Checking the HTTP status code of your responses can be done in several ways.
 
-### By specifying the expected status code as as integer
+**By specifying the expected status code as as integer**
 ```csharp
 [Test]
 public void StatusCodeIndicatingSuccessCanBeVerifiedAsInteger()
@@ -18,7 +16,7 @@ public void StatusCodeIndicatingSuccessCanBeVerifiedAsInteger()
 }
 ```
 
-### By specifying the expected status code as an `HttpStatusCode` value
+**By specifying the expected status code as an `HttpStatusCode` value**
 ```csharp
 [Test]
 public void StatusCodeIndicatingSuccessCanBeVerifiedAsHttpStatusCode()
@@ -31,7 +29,7 @@ public void StatusCodeIndicatingSuccessCanBeVerifiedAsHttpStatusCode()
 }
 ```
 
-### Using an NHamcrest matcher
+**Using an NHamcrest matcher**
 ```csharp
 [Test]
 public void StatusCodeIndicatingSuccessCanBeVerifiedUsingNHamcrestEqualToMatcher()
