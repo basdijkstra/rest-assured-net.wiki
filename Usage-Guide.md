@@ -1,5 +1,7 @@
 Welcome to the RestAssured.Net usage guide. RestAssured.Net is an idiomatic port of [REST Assured for Java](https://rest-assured.io) and brings the power of REST Assured to the C# .NET ecosystem.
 
+Below you can find a long list of examples on how to use RestAssured.Net to write readable tests for your HTTP APIs.
+
 # Checking response status codes
 Checking the HTTP status code of your responses can be done in several ways.
 
@@ -43,7 +45,6 @@ public void StatusCodeIndicatingSuccessCanBeVerifiedUsingNHamcrestEqualToMatcher
 ```
 
 # Checking response header values
-
 **By specifying the expected header value as a string**
 ```csharp
 [Test]
@@ -72,5 +73,34 @@ public void SingleResponseHeaderCanBeVerifiedUsingNHamcrestMatcher()
     .Then()
     .StatusCode(200)
     .Header("custom_header_name", NHamcrest.Contains.String("tom_header_val"));
+}
+```
+
+# Checking response Content-Type header
+**By specifying the expected value as a string**
+```csharp
+[Test]
+public void ResponseContentTypeHeaderCanBeVerified()
+{
+    Given()
+    .When()
+    .Get("http://localhost:9876/custom-response-content-type-header")
+    .Then()
+    .StatusCode(200)
+    .ContentType("application/something");
+}
+```
+
+**Using an NHamcrest matcher**
+```csharp
+[Test]
+public void ResponseContentTypeHeaderCanBeVerifiedUsingNHamcrestMatcher()
+{
+    Given()
+    .When()
+    .Get("http://localhost:9876/custom-response-content-type-header")
+    .Then()
+    .StatusCode(200)
+    .ContentType(NHamcrest.Contains.String("something"));
 }
 ```
