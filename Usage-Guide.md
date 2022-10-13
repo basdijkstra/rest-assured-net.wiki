@@ -41,3 +41,36 @@ public void StatusCodeIndicatingSuccessCanBeVerifiedUsingNHamcrestEqualToMatcher
     .StatusCode(NHamcrest.Is.EqualTo(200));
 }
 ```
+
+# Checking response header values
+
+**By specifying the expected header value as a string**
+```csharp
+[Test]
+public void MultipleResponseHeadersCanBeVerified()
+{
+    Given()
+    .When()
+    .Get("http://localhost:9876/custom-multiple-response-headers")
+    .Then()
+    .StatusCode(200)
+    .And() // Example of using the And() syntactic sugar method in response verification.
+    .Header("custom_header_name", "custom_header_value")
+    .And()
+    .Header("another_header", "another_value");
+}
+```
+
+**Using an NHamcrest matcher**
+```csharp
+[Test]
+public void SingleResponseHeaderCanBeVerifiedUsingNHamcrestMatcher()
+{
+    Given()
+    .When()
+    .Get("http://localhost:9876/custom-response-header")
+    .Then()
+    .StatusCode(200)
+    .Header("custom_header_name", NHamcrest.Contains.String("tom_header_val"));
+}
+```
