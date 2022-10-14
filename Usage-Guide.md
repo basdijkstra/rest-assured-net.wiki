@@ -73,9 +73,8 @@ public void ResponseContentTypeHeaderCanBeVerified()
 ```
 
 ## Response body (elements)
+**Verifying the entire response body**
 You can check the entire response body as a plaintext string. JSON strings work as well.
-
-**By specifying the expected body as a string**
 ```csharp
 [Test]
 public void JsonStringResponseBodyCanBeVerified()
@@ -94,11 +93,11 @@ public void JsonStringResponseBodyCanBeVerified()
     .Body(NHamcrest.Contains.String("John Doe"));
 ```
 
+**Verifying individual element values**
 You can also select individual elements, or collections of elements, using a JsonPath expression. RestAssured.NET uses [Json.NET](https://www.newtonsoft.com/json/help/html/QueryJsonSelectTokenJsonPath.htm) to evaluate these expressions.
 
 These elements or element collections can then be verified using NHamcrest matchers, for example:
 
-**Verifying string values**
 ```csharp
 [Test]
 public void JsonResponseBodyElementStringValueCanBeVerified()
