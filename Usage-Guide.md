@@ -94,9 +94,9 @@ public void JsonStringResponseBodyCanBeVerified()
     .Body(NHamcrest.Contains.String("John Doe"));
 ```
 
-You can also select individual elements using a JsonPath expression. RestAssured.NET uses [Json.NET](https://www.newtonsoft.com/json/help/html/QueryJsonSelectTokenJsonPath.htm) to evaluate these expressions.
+You can also select individual elements, or collections of elements, using a JsonPath expression. RestAssured.NET uses [Json.NET](https://www.newtonsoft.com/json/help/html/QueryJsonSelectTokenJsonPath.htm) to evaluate these expressions.
 
-When the expected value is supplied as a string, integer or boolean, the value of the first element occurrence matching the JsonPath expression will be compared to it. An exception of type `RestAssuredNet.RA.Exceptions.AssertionException` will be thrown when evaluating the JsonPath expression does not yield any results.
+These elements or element collections can then be verified using NHamcrest matchers, for example:
 
 **Verifying string values**
 ```csharp
@@ -108,23 +108,11 @@ public void JsonResponseBodyElementStringValueCanBeVerified()
     .Get("http://localhost:9876/json-response-body")
     .Then()
     .StatusCode(200)
-    .Body("$.Places[0].Name", "Sun City");
+    .Body("$.Places[0].Name", NHamcrest.Contains.String("City"));
 }
 ```
 
-**Verifying integer values**
-```csharp
-    .Body("$.Places[0].Inhabitants", 100000);
-```
-
-**Verifying boolean values**
-```csharp
-    .Body("$.Places[1].IsCapital", false);
-````
-
-When the expected value is supplied as an NHamcrest matcher, ...
-
-MORE EXAMPLES AND EXPLANATION WILL BE ADDED HERE SOON.
+This currently only works for NHamcrest matcher of type `IMatcher<T>`, i.e., on matchers that match to a single element. Support for other types of matchers is expected soon.
 
 # Request specification
 ## Header values
