@@ -74,6 +74,7 @@ public void ResponseContentTypeHeaderCanBeVerified()
 
 ## Response body (elements)
 **Verifying the entire response body**
+
 You can check the entire response body as a plaintext string. JSON strings work as well.
 ```csharp
 [Test]
