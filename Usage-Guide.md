@@ -115,6 +115,24 @@ public void JsonResponseBodyElementStringValueCanBeVerified()
 
 This currently only works for NHamcrest matcher of type `IMatcher<T>`, i.e., on matchers that match to a single element. Support for other types of matchers is expected soon.
 
+## Deserializing JSON response payload
+
+Currently, RestAssured.Net only supports deserialization from JSON. RestAssured.Net uses [Json.NET](https://www.newtonsoft.com/json/help/html/Introduction.htm) as the deserializer. Support for other deserialization options is on the roadmap.
+
+```csharp
+[Test]
+public void ObjectCanBeDeserializedFromJson()
+{
+    Location responseLocation = (Location)Given()
+    .When()
+    .Get("http://localhost:9876/json-deserialization")
+    .As(typeof(Location));
+
+    Assert.That(responseLocation.Country, Is.EqualTo("United States"));
+    Assert.That(responseLocation.Places.Count, Is.EqualTo(2));
+}
+```
+
 # Request specification
 ## Header values
 
@@ -189,4 +207,27 @@ public void PlaintextRequestBodyCanBeSupplied()
     .Body("{\"id\": 1, \"user\": \"John Doe\"}")
 ```
 
-A riche set of usage examples can be found in [the RestAssured.Net.Tests project](https://github.com/basdijkstra/rest-assured-net/tree/main/RestAssured.Net.Tests). These examples double as acceptance tests for the library.
+## Serializing an object into JSON
+Currently, only serialization into JSON is possible. RestAssured.Net uses [Json.NET](https://www.newtonsoft.com/json/help/html/Introduction.htm) as the serializer. Support for other serialization options is on the roadmap.
+
+```csharp
+[Test]
+public void ObjectCanBeSerializedToJson()
+{
+    Location location = new Location
+    {
+        Country = "United States",
+        State = "California",
+        ZipCode = 90210,
+    };
+
+    Given()
+    .Body(location)
+    .When()
+    .Post("http://localhost:9876/json-serialization")
+    .Then()
+    .StatusCode(201);
+}
+```
+
+A richer set of usage examples can be found in [the RestAssured.Net.Tests project](https://github.com/basdijkstra/rest-assured-net/tree/main/RestAssured.Net.Tests). These examples double as acceptance tests for the library.
