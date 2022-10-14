@@ -115,7 +115,7 @@ public void JsonResponseBodyElementStringValueCanBeVerified()
 
 This currently only works for NHamcrest matcher of type `IMatcher<T>`, i.e., on matchers that match to a single element. Support for other types of matchers is expected soon.
 
-## Deserializing JSON response payload
+## Deserializing a JSON response payload
 
 Currently, RestAssured.Net only supports deserialization from JSON. RestAssured.Net uses [Json.NET](https://www.newtonsoft.com/json/help/html/Introduction.htm) as the deserializer. Support for other deserialization options is on the roadmap.
 
