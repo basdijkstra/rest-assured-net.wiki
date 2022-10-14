@@ -112,8 +112,10 @@ public void JsonResponseBodyElementStringValueCanBeVerified()
     .Body("$.Places[0].Name", NHamcrest.Contains.String("City"));
 }
 ```
-
-This currently only works for NHamcrest matcher of type `IMatcher<T>`, i.e., on matchers that match to a single element. Support for other types of matchers is expected soon.
+or
+```csharp
+    .Body("$.Places[0:].Name", NHamcrest.Has.Item(NHamcrest.Is.EqualTo("Sun City")));
+```
 
 ## Deserializing a JSON response payload
 
