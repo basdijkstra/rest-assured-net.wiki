@@ -95,6 +95,7 @@ public void JsonStringResponseBodyCanBeVerified()
 ```
 
 **Verifying individual element values**
+
 You can also select individual elements, or collections of elements, using a JsonPath expression. RestAssured.NET uses [Json.NET](https://www.newtonsoft.com/json/help/html/QueryJsonSelectTokenJsonPath.htm) to evaluate these expressions.
 
 These elements or element collections can then be verified using NHamcrest matchers, for example:
