@@ -3,7 +3,7 @@ Welcome to the RestAssured.Net usage guide. RestAssured.Net is an idiomatic port
 Below you can find a long list of examples on how to use RestAssured.Net to write readable tests for your HTTP APIs.
 
 # Getting started
-* Create a new test project (right now, **RestAssured.Net is .NET 6 only**, support for older .NET frameworks to come soo) using your testing framework of choice.
+* Create a new test project (right now, **RestAssured.Net is .NET 6 only**, support for older .NET frameworks to come soon) using your testing framework of choice.
 * Add the latest [RestAssured.Net NuGet package](https://www.nuget.org/packages/RestAssured.Net) to your project
 * Add the following using directive to your test class: `using static RestAssuredNet.RestAssuredNet;`
 * Write and run your tests!
