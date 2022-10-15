@@ -1,6 +1,6 @@
 Welcome to the RestAssured.Net usage guide. RestAssured.Net is an idiomatic port of [REST Assured for Java](https://rest-assured.io) and brings the power of REST Assured to the C# .NET ecosystem.
 
-Below you can find a long list of examples on how to use RestAssured.Net to write readable tests for your HTTP APIs.
+Below you can find a long list of examples on how to use RestAssured.Net to write readable tests for your HTTP APIs. An even richer set of usage examples can be found in [the RestAssured.Net.Tests project](https://github.com/basdijkstra/rest-assured-net/tree/main/RestAssured.Net.Tests). The examples in that project double as acceptance tests for the library.
 
 # Getting started
 * Create a new test project (right now, **RestAssured.Net is .NET 6 only**, support for older .NET frameworks to come soon) using your testing framework of choice.
@@ -237,5 +237,3 @@ public void ObjectCanBeSerializedToJson()
     .StatusCode(201);
 }
 ```
-
-A richer set of usage examples can be found in [the RestAssured.Net.Tests project](https://github.com/basdijkstra/rest-assured-net/tree/main/RestAssured.Net.Tests). These examples double as acceptance tests for the library.
