@@ -141,6 +141,27 @@ public void ObjectCanBeDeserializedFromJson()
 }
 ```
 
+## Extracting values from a JSON response
+You can extract singular values from a JSON response body for later re-use using JsonPath:
+
+```csharp
+[Test]
+public void JsonResponseBodyElementStringValueCanBeExtracted()
+{
+    string placeName = (string)Given()
+    .When()
+    .Get("http://localhost:9876/json-response-body")
+    .Then()
+    .StatusCode(200)
+    .Extract("$.Places[0].Name");
+
+    Assert.That(placeName, NUnit.Framework.Is.EqualTo("Sun City"));
+}
+```
+This works for other primitive data types as well.
+
+**Note**: for now, integer values need to be stored in a variable of type `long` (and then converted to `int` if you need it), as Json.NET deserializes values to `Int64`, not `Int32`. Suggestions (or even a PR) that address this are welcome.
+
 # Request specification
 ## Header values
 
