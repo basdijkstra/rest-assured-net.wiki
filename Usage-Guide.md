@@ -141,7 +141,10 @@ public void ObjectCanBeDeserializedFromJson()
 }
 ```
 
-## Extracting values from a JSON response
+## Extracting values from a response
+
+** Extracting JSON response body values **
+
 You can extract singular values from a JSON response body for later re-use using JsonPath:
 
 ```csharp
@@ -153,7 +156,7 @@ public void JsonResponseBodyElementStringValueCanBeExtracted()
     .Get("http://localhost:9876/json-response-body")
     .Then()
     .StatusCode(200)
-    .Extract("$.Places[0].Name");
+    .Extract().Body("$.Places[0].Name");
 
     Assert.That(placeName, NUnit.Framework.Is.EqualTo("Sun City"));
 }
@@ -173,7 +176,7 @@ public void JsonResponseBodyMultipleElementsCanBeExtracted()
     .Get("http://localhost:9876/json-response-body")
     .Then()
     .StatusCode(200)
-    .Extract("$.Places[0:].IsCapital");
+    .Extract().Body("$.Places[0:].IsCapital");
 
     Assert.That(placeNames.Count, NUnit.Framework.Is.EqualTo(2));
 }
