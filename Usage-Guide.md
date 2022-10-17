@@ -199,6 +199,26 @@ public void JsonResponseHeaderCanBeExtracted()
 }
 ```
 
+**Extracting the entire response**
+
+You can also get the entire response as an object of type `System.Net.Http.HttpResponseMessage`:
+
+```csharp
+[Test]
+public void EntireResponseCanBeExtracted()
+{
+    HttpResponseMessage response = Given()
+    .When()
+    .Get("http://localhost:9876/json-response-body")
+    .Then()
+    .StatusCode(200)
+    .Extract().Response();
+
+    Assert.That(response.StatusCode, NUnit.Framework.Is.EqualTo(HttpStatusCode.OK));
+    Assert.That(response.Headers.GetValues("custom_header").First(), NUnit.Framework.Is.EqualTo("custom_header_value"));
+}
+```
+
 # Request specification
 ## Header values
 
