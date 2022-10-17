@@ -162,6 +162,23 @@ This works for other primitive data types as well.
 
 **Note**: for now, integer values need to be stored in a variable of type `long` (and then converted to `int` if you need it), as Json.NET deserializes values to `Int64`, not `Int32`. Suggestions (or even a PR) that address this are welcome.
 
+Extracting multiple values works, too, but at the moment you have to store them in an object of type `List<object>`:
+
+```csharp
+[Test]
+public void JsonResponseBodyMultipleElementsCanBeExtracted()
+{
+    List<object> placeNames = (List<object>)Given()
+    .When()
+    .Get("http://localhost:9876/json-response-body")
+    .Then()
+    .StatusCode(200)
+    .Extract("$.Places[0:].IsCapital");
+
+    Assert.That(placeNames.Count, NUnit.Framework.Is.EqualTo(2));
+}
+```
+
 # Request specification
 ## Header values
 
