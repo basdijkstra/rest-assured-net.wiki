@@ -143,7 +143,7 @@ public void ObjectCanBeDeserializedFromJson()
 
 ## Extracting values from a response
 
-** Extracting JSON response body values **
+**Extracting JSON response body values**
 
 You can extract singular values from a JSON response body for later re-use using JsonPath:
 
