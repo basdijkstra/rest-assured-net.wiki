@@ -182,6 +182,23 @@ public void JsonResponseBodyMultipleElementsCanBeExtracted()
 }
 ```
 
+**Extracting response header values**
+
+```csharp
+[Test]
+public void JsonResponseHeaderCanBeExtracted()
+{
+    string responseHeaderValue = Given()
+    .When()
+    .Get("http://localhost:9876/json-response-body")
+    .Then()
+    .StatusCode(200)
+    .Extract().Header("custom_header");
+
+    Assert.That(responseHeaderValue, NUnit.Framework.Is.EqualTo("custom_header_value"));
+}
+```
+
 # Request specification
 ## Header values
 
