@@ -315,3 +315,39 @@ public void ObjectCanBeSerializedToJson()
     .StatusCode(201);
 }
 ```
+
+## Using request specifications
+With request specifications, you can supply common characteristics of requests to make in your tests in a single place:
+
+```csharp
+private RequestSpecification? requestSpecification;
+
+[SetUp]
+public void CreateRequestSpecifications()
+{
+    this.fullRequestSpecification = new RequestSpecBuilder()
+        .WithScheme("http")
+        .WithHostName("localhost")
+        .WithPort(9876)
+        .Build();
+}
+```
+and then use those in your test:
+
+```csharp
+[Test]
+public void RequestSpecificationCanBeUsed()
+{
+    Given()
+    .Spec(this.requestSpecification)
+    .When()
+    .Get("/request-specification")
+    .Then()
+    .StatusCode(200);
+}
+```
+The test will use the scheme, host and port supplied in the request specification to construct the desired URL `http://localhost:9876/request-specification`. Here's the business logic:
+
+* If the endpoint passed to the method calling the endpoint (e.g., `Get()`) is passed a valid URI, the scheme, host and port set in the request specification will be ignored.
+* The hostname should be supplied **without** the scheme (http, https, etc.) to construct a valid URI.
+* Sensible defaults are used when no values are supplied: scheme defaults to `http`, hostname defaults to `localhost` and port defaults to `80`.
