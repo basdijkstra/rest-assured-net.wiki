@@ -12,7 +12,7 @@ Below you can find a long list of examples on how to use RestAssured.Net to writ
 ## HTTP status codes
 Checking the HTTP status code of your responses can be done in several ways.
 
-**By specifying the expected status code as as integer**
+**By specifying the expected status code as an integer**
 ```csharp
 [Test]
 public void StatusCodeIndicatingSuccessCanBeVerifiedAsInteger()
@@ -325,7 +325,7 @@ private RequestSpecification? requestSpecification;
 [SetUp]
 public void CreateRequestSpecifications()
 {
-    this.fullRequestSpecification = new RequestSpecBuilder()
+    this.requestSpecification = new RequestSpecBuilder()
         .WithScheme("http")
         .WithHostName("localhost")
         .WithPort(9876)
