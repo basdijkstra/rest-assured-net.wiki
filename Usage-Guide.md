@@ -328,6 +328,7 @@ public void CreateRequestSpecifications()
     this.requestSpecification = new RequestSpecBuilder()
         .WithScheme("http")
         .WithHostName("localhost")
+        .WithBasePath("api")
         .WithPort(9876)
         .Build();
 }
@@ -346,8 +347,9 @@ public void RequestSpecificationCanBeUsed()
     .StatusCode(200);
 }
 ```
-The test will use the scheme, host and port supplied in the request specification to construct the desired URL `http://localhost:9876/request-specification`. Here's the business logic:
+The test will use the scheme, host and port supplied in the request specification to construct the desired URL `http://localhost:9876/api/request-specification`. Here's the business logic:
 
 * If the endpoint passed to the method calling the endpoint (e.g., `Get()`) is passed a valid URI, the scheme, host and port set in the request specification will be ignored.
 * The hostname should be supplied **without** the scheme (http, https, etc.) to construct a valid URI.
-* Sensible defaults are used when no values are supplied: scheme defaults to `http`, hostname defaults to `localhost` and port defaults to `80`.
+* Base paths can be supplied with or without a leading or trailing `/`.
+* Sensible defaults are used when no values are supplied: scheme defaults to `http`, hostname defaults to `localhost`, port defaults to `80`, base path defaults to an empty string.
