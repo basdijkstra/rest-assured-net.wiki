@@ -294,7 +294,7 @@ public void PlaintextRequestBodyCanBeSupplied()
 ```
 
 ## Serializing an object into JSON
-Currently, only serialization into JSON is possible. RestAssured.Net uses [Json.NET](https://www.newtonsoft.com/json/help/html/Introduction.htm) as the serializer. Support for other serialization options is on the roadmap.
+RestAssured.Net uses [Json.NET](https://www.newtonsoft.com/json/help/html/Introduction.htm) as its JSON serializer.
 
 ```csharp
 [Test]
@@ -308,6 +308,31 @@ public void ObjectCanBeSerializedToJson()
     };
 
     Given()
+    .ContentType("application/json")
+    .Body(location)
+    .When()
+    .Post("http://localhost:9876/json-serialization")
+    .Then()
+    .StatusCode(201);
+}
+```
+
+## Serializing an object into XML
+RestAssured.Net uses [System.Xml.Serializer](https://learn.microsoft.com/en-us/dotnet/api/system.xml.serialization.xmlserializer) as its XML serializer.
+
+```csharp
+[Test]
+public void ObjectCanBeSerializedToXml()
+{
+    Location location = new Location
+    {
+        Country = "United States",
+        State = "California",
+        ZipCode = 90210,
+    };
+
+    Given()
+    .ContentType("application/xml")
     .Body(location)
     .When()
     .Post("http://localhost:9876/json-serialization")
