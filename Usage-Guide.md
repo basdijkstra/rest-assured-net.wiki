@@ -123,9 +123,13 @@ or
     .Body("$.Places[0:].Name", NHamcrest.Has.Item(NHamcrest.Is.EqualTo("Sun City")));
 ```
 
-## Deserializing a JSON response payload
+## Deserializing a response payload into a C# object
+RestAssured.Net supports deserialization of both JSON and XML response payloads into C# objects.
 
-Currently, RestAssured.Net only supports deserialization from JSON. RestAssured.Net uses [Json.NET](https://www.newtonsoft.com/json/help/html/Introduction.htm) as the deserializer. Support for other deserialization options is on the roadmap.
+For JSON, RestAssured.Net uses [Json.NET](https://www.newtonsoft.com/json/help/html/Introduction.htm) as its deserializer.
+For XML, RestAssured.Net uses [System.Xml.Serializer](https://learn.microsoft.com/en-us/dotnet/api/system.xml.serialization.xmlserializer) as its deserializer.
+
+Selection of the deserializer is made based on the value of the response `Content-Type` header. If no appropriate deserializer can be determined, a `DeserializationException` is thrown.
 
 ```csharp
 [Test]
