@@ -275,6 +275,20 @@ public void HeaderWithASingleValueCanBeSupplied()
     .OAuth2("this_is_my_token")
 ```
 
+## Cookies
+```csharp
+[Test]
+public void CookieWithASingleValueCanBeSupplied()
+{
+    Given()
+    .Cookie("my_cookie", "my_cookie_value")
+    .When()
+    .Get("http://localhost:9876/single-cookie-value")
+    .Then()
+    .StatusCode(200);
+}
+```
+
 ## Payload
 
 **Payload as a plaintext string**
