@@ -276,6 +276,9 @@ public void HeaderWithASingleValueCanBeSupplied()
 ```
 
 ## Cookies
+
+You can add a cookie to a request like this:
+
 ```csharp
 [Test]
 public void CookieWithASingleValueCanBeSupplied()
