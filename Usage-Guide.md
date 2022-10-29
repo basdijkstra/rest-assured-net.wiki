@@ -144,8 +144,8 @@ public void ObjectCanBeDeserializedFromJson()
     Assert.That(responseLocation.Places.Count, Is.EqualTo(2));
 }
 ```
-
-## Extracting JSON response body values
+## Extracting values from the response
+### Extracting JSON response body values
 
 You can extract singular values from a JSON response body for later re-use using JsonPath:
 
@@ -184,7 +184,7 @@ public void JsonResponseBodyMultipleElementsCanBeExtracted()
 }
 ```
 
-## Extracting XML response body values
+### Extracting XML response body values
 
 You can extract singular values from an XML response body for later re-use using XPath:
 
@@ -221,7 +221,7 @@ public void XmlResponseBodyMultipleElementsCanBeExtracted()
 }
 ```
 
-## Extracting response header values
+### Extracting response header values
 
 ```csharp
 [Test]
@@ -238,7 +238,7 @@ public void JsonResponseHeaderCanBeExtracted()
 }
 ```
 
-## Extracting the entire response
+### Extracting the entire response
 
 You can also get the entire response as an object of type `System.Net.Http.HttpResponseMessage`:
 
