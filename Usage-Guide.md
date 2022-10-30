@@ -327,6 +327,8 @@ public void CookieWithASingleValueCanBeSupplied()
 }
 ```
 
+The `Cookie()` method has overloads that take either an argument of type `System.Net.Cookie` or of `System.Net.CookieCollection`, so those can be added, too. See [the tests for cookies](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net.Tests/CookieTests.cs) for examples.
+
 ## Payload
 
 **Payload as a plaintext string**
