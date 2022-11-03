@@ -102,9 +102,11 @@ public void JsonStringResponseBodyCanBeVerified()
 
 **Verifying individual element values**
 
-You can also select individual elements, or collections of elements, using a JsonPath expression. RestAssured.NET uses [Json.NET](https://www.newtonsoft.com/json/help/html/QueryJsonSelectTokenJsonPath.htm) to evaluate these expressions.
+You can also select individual elements, or collections of elements, using either a JsonPath expression (for JSON responses) or an XPath expression (for XML responses).
 
-These elements or element collections can then be verified using NHamcrest matchers, for example:
+RestAssured.NET uses [Json.NET](https://www.newtonsoft.com/json/help/html/QueryJsonSelectTokenJsonPath.htm) or [System.Xml](https://learn.microsoft.com/en-us/dotnet/api/system.xml.xmldocument?view=net-6.0#Find) to evaluate these expressions. The evaluator is chosen based on the value of the response `Content-Type` header. If no appropriate evaluator can be determined, a `ResponseVerificationException` is thrown.
+
+These elements or element collections can then be verified using NHamcrest matchers. Here's a JSON example:
 
 ```csharp
 [Test]
@@ -121,6 +123,21 @@ public void JsonResponseBodyElementStringValueCanBeVerified()
 or
 ```csharp
     .Body("$.Places[0:].Name", NHamcrest.Has.Item(NHamcrest.Is.EqualTo("Sun City")));
+```
+
+and here's an example for XML:
+
+```csharp
+[Test]
+public void XmlResponseBodyElementStringValueCanBeVerifiedUsingNHamcrestMatcher()
+{ 
+    Given()
+    .When()
+    .Get("http://localhost:9876/xml-response-body")
+    .Then()
+    .StatusCode(200)
+    .Body("//Place[1]/Name", NHamcrest.Is.EqualTo("Sun City"));
+}
 ```
 
 ## Deserializing a response payload into a C# object
