@@ -381,6 +381,25 @@ public void CustomTimeoutCanBeSuppliedInTest()
 ```
 You can also set a custom timeout in a [RequestSpecification](#using-request-specifications).
 
+## User agent
+If you want to set the user agent for a specific HTTP request, you can do that by specifying the product name and product value like this:
+
+```csharp
+[Test]
+public void CustomUserAgentCanBeSuppliedUsingProductNameAndProductVersionInTest()
+{
+    Given()
+    .UserAgent("MyUserAgent", "1.0")
+    .When()
+    .Get("http://localhost:9876/user-agent")
+    .Then()
+    .StatusCode(200);
+}
+```
+An overload is available to allow passing in an object of type `System.Net.Http.Headers.ProductInfoHeaderValue`.
+
+You can also set the user agent as part of a [RequestSpecification](#using-request-specifications).
+
 ## Payload
 
 **Payload as a plaintext string**
@@ -466,6 +485,7 @@ public void CreateRequestSpecifications()
         .WithBasePath("api")
         .WithPort(9876)
         .WithTimeout(TimeSpan.FromSeconds(200))
+        .WithUserAgent("MyUserAgent, "1.0")
         .Build();
 }
 ```
