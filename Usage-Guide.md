@@ -364,6 +364,23 @@ public void CookieWithASingleValueCanBeSupplied()
 
 The `Cookie()` method has overloads that take either an argument of type `System.Net.Cookie` or of `System.Net.CookieCollection`, so those can be added, too. See [the tests for cookies](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net.Tests/CookieTests.cs) for examples.
 
+## Timeouts
+For some requests, you might want to change the default timeout, which is the `System.Net.Http.HttpClient` default of 100,000 milliseconds:
+
+```csharp
+[Test]
+public void CustomTimeoutCanBeSuppliedInTest()
+{
+    Given()
+    .Timeout(TimeSpan.FromSeconds(200))
+    .When()
+    .Get("http://localhost:9876/timeout-ok")
+    .Then()
+    .StatusCode(200);
+}
+```
+You can also set a custom timeout in a [RequestSpecification](#using-request-specifications).
+
 ## Payload
 
 **Payload as a plaintext string**
@@ -448,6 +465,7 @@ public void CreateRequestSpecifications()
         .WithHostName("localhost")
         .WithBasePath("api")
         .WithPort(9876)
+        .WithTimeout(TimeSpan.FromSeconds(200))
         .Build();
 }
 ```
