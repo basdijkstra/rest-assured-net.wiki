@@ -140,6 +140,24 @@ public void XmlResponseBodyElementStringValueCanBeVerifiedUsingNHamcrestMatcher(
 }
 ```
 
+## JSON schema validation
+A JSON response body can be validated against a JSON schema like this:
+
+```csharp
+[Test]
+public void JsonSchemaCanBeSuppliedAndVerifiedAsString()
+{
+    Given()
+    .When()
+    .Get("http://localhost:9876/json-schema-validation")
+    .Then()
+    .StatusCode(200)
+    .And()
+    .MatchesJsonSchema(jsonSchema);
+}
+```
+The `jsonSchema` object can be supplied either as a string or as a `Newtonsoft.Json.Schema.JSchema` object. If supplied as a string, `MatchesJsonSchema` will throw a `ResponseVerificationException` if the schema cannot be parsed by Json.NET.
+
 ## Deserializing a response payload into a C# object
 RestAssured.Net supports deserialization of both JSON and XML response payloads into C# objects.
 
