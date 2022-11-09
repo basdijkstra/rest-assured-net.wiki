@@ -400,6 +400,25 @@ An overload is available to allow passing in an object of type `System.Net.Http.
 
 You can also set the user agent as part of a [RequestSpecification](#using-request-specifications).
 
+## Proxy
+In case your API calls need to go through a proxy, you can specify those in your requests like this:
+```csharp
+[Test]
+public void ProxyCanBeSpecified()
+{
+    IWebProxy proxy = new WebProxy("http://yourproxy.com:80", true);
+
+    Given()
+    .Proxy(proxy)
+    .When()
+    .Get("http://localhost:9876/proxy")
+    .Then()
+    .StatusCode(200);
+}
+```
+
+You can also set the proxy as part of a [RequestSpecification](#using-request-specifications).
+
 ## Payload
 
 **Payload as a plaintext string**
@@ -486,6 +505,7 @@ public void CreateRequestSpecifications()
         .WithPort(9876)
         .WithTimeout(TimeSpan.FromSeconds(200))
         .WithUserAgent("MyUserAgent", "1.0")
+        .WithProxy(new WebProxy("http://yourproxy.com:80", true)
         .Build();
 }
 ```
