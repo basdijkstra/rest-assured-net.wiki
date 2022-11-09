@@ -464,7 +464,7 @@ public void ObjectCanBeSerializedToXml()
     .ContentType("application/xml")
     .Body(location)
     .When()
-    .Post("http://localhost:9876/json-serialization")
+    .Post("http://localhost:9876/xml-serialization")
     .Then()
     .StatusCode(201);
 }
@@ -485,7 +485,7 @@ public void CreateRequestSpecifications()
         .WithBasePath("api")
         .WithPort(9876)
         .WithTimeout(TimeSpan.FromSeconds(200))
-        .WithUserAgent("MyUserAgent, "1.0")
+        .WithUserAgent("MyUserAgent", "1.0")
         .Build();
 }
 ```
