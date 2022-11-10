@@ -322,6 +322,7 @@ public void HeaderWithASingleValueCanBeSupplied()
     Given()
     .Accept("application/xml")
 ```
+You can also set headers as part of a [RequestSpecification](#using-request-specifications).
 
 ## Authorization details
 
@@ -344,6 +345,7 @@ public void HeaderWithASingleValueCanBeSupplied()
     Given()
     .OAuth2("this_is_my_token")
 ```
+You can also set Basic and OAuth2 authorization details as part of a [RequestSpecification](#using-request-specifications).
 
 ## Cookies
 
@@ -550,6 +552,9 @@ public void CreateRequestSpecifications()
         .WithTimeout(TimeSpan.FromSeconds(200))
         .WithUserAgent("MyUserAgent", "1.0")
         .WithProxy(new WebProxy("http://yourproxy.com:80", true)
+        .WithHeader("my_request_spec_header", "my_request_spec_header_value")
+        .WithBasicAuth("username", "password")
+        .WithOAuth2("this_is_my_token")
         .Build();
 }
 ```
