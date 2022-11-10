@@ -465,6 +465,50 @@ public void ObjectCanBeSerializedToJson()
 }
 ```
 
+This also works with a `Dictionary`:
+
+```csharp
+[Test]
+public void DictionaryCanBeSerializedToJson()
+{
+    Dictionary<string, object> post = new Dictionary<string, object>
+    {
+        { "Id", 1 },
+        { "Title", "My post title" },
+        { "Body", "My post body" },
+    };
+
+    Given()
+    .Body(post)
+    .When()
+    .Post("http://localhost:9876/object-serialization")
+    .Then()
+    .StatusCode(201);
+}
+```
+
+It works with anonymous types, too:
+
+```csharp
+[Test]
+public void AnonymousObjectCanBeSerializedToJson()
+{
+    var post = new
+    {
+        Id = 1,
+        Title = "My post title",
+        Body = "My post body",
+    };
+
+    Given()
+    .Body(post)
+    .When()
+    .Post("http://localhost:9876/object-serialization")
+    .Then()
+    .StatusCode(201);
+}
+```
+
 ## Serializing an object into XML
 RestAssured.Net uses [System.Xml.Serializer](https://learn.microsoft.com/en-us/dotnet/api/system.xml.serialization.xmlserializer) as its XML serializer.
 
