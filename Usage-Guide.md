@@ -421,6 +421,22 @@ public void ProxyCanBeSpecified()
 
 You can also set the proxy as part of a [RequestSpecification](#using-request-specifications).
 
+## Disabling SSL checks
+In case you want to hit an HTTPS endpoint without having to care about SSL, you can turn off SSL validation on the `HttpClient` used by RestAssured.Net using `RelaxedHttpsValidation()`:
+
+```csharp
+[Test]
+public void HttpsConnectionsCanBeUsed()
+{
+    Given()
+    .RelaxedHttpsValidation()
+    .When()
+    .Get("https://localhost:8443/ssl-endpoint")
+    .Then()
+    .StatusCode(200);
+}
+```
+
 ## Payload
 
 **Payload as a plaintext string**
