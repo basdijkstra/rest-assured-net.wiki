@@ -553,6 +553,8 @@ public void CreateRequestSpecifications()
         .WithUserAgent("MyUserAgent", "1.0")
         .WithProxy(new WebProxy("http://yourproxy.com:80", true)
         .WithHeader("my_request_spec_header", "my_request_spec_header_value")
+        .WithContentType("application/json")
+        .WithContentEncoding(Encoding.ASCII)
         .WithBasicAuth("username", "password")
         .WithOAuth2("this_is_my_token")
         .Build();
