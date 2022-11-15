@@ -437,6 +437,8 @@ public void HttpsConnectionsCanBeUsed()
 }
 ```
 
+You can also disable SSL validation as part of a [RequestSpecification](#using-request-specifications).
+
 ## Payload
 
 **Payload as a plaintext string**
@@ -573,6 +575,7 @@ public void CreateRequestSpecifications()
         .WithContentEncoding(Encoding.ASCII)
         .WithBasicAuth("username", "password")
         .WithOAuth2("this_is_my_token")
+        .WithRelaxedHttpsValidation()
         .Build();
 }
 ```
