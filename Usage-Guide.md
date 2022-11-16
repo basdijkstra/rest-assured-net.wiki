@@ -618,4 +618,4 @@ public void ResponseDetailsCanBeWrittenToStandardOutputForJson()
 ```
 This prints the response status code, response headers and the response body to the console. Both JSON and XML will be pretty printed.
 
-Next to `Log().All()`, you can also use `Log().Status()`, `Log().Headers()` and `Log().Body()` to print only part of the response details.
+Next to `Log().All()`, you can also use `Log().Status()`, `Log().Headers()`, `Log().Body()` and `Log().Time()` to print only part of the response details.
