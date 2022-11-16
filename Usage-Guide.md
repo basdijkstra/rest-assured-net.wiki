@@ -600,6 +600,25 @@ The test will use the scheme, host and port supplied in the request specificatio
 * Base paths can be supplied with or without a leading or trailing `/`.
 * Sensible defaults are used when no values are supplied: scheme defaults to `http`, hostname defaults to `localhost`, port defaults to `80`, base path defaults to an empty string.
 
+# Logging request details
+For debugging and exploratory testing purposes, you can log request details to the console:
+
+```csharp
+[Test]
+public void RequestDetailsCanBeWrittenToStandardOutputForJson()
+{
+    Given()
+    .Log().All()
+    .When()
+    .Get("http://localhost:9876/log-json-response")
+    .Then()
+    .StatusCode(200);
+}
+```
+This prints the endpoint, request headers and the request body to the console. Both JSON and XML will be pretty printed.
+
+Next to `Log().All()`, you can also use `Log().Endpoint()`, `Log().Headers()` and `Log().Body()` to print only part of the request details.
+
 # Logging response details
 For debugging and exploratory testing purposes, you can also log response details to the console:
 
