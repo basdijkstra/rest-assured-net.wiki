@@ -5,7 +5,7 @@ Below you can find a long list of examples on how to use RestAssured.Net to writ
 # Getting started
 * Create a new test project using your testing framework of choice. RestAssured.Net targets **.NET 7**, **.NET 6** and **.NET Core 3.1**.
 * Add the latest [RestAssured.Net NuGet package](https://www.nuget.org/packages/RestAssured.Net) to your project
-* Add the following using directive to your test class: `using static RestAssured.Client;` (or `using static RestAssuredNet.RestAssuredNet;` when using version 1.X.X)
+* Add the following using directive to your test class: `using static RestAssured.Client;` (or `using static RestAssuredNet.RestAssuredNet;` when using version 1.x.x)
 * Write and run your tests!
 
 # Response verification
