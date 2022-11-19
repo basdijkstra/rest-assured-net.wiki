@@ -1,13 +1,11 @@
 Welcome to the RestAssured.Net usage guide. RestAssured.Net is an idiomatic port of [REST Assured for Java](https://rest-assured.io) and brings the power of REST Assured to the C# .NET ecosystem.
 
-**Breaking change**: as of version 2.0.0, the project namespace, class and folder structure has changed significantly. The most important change is that from this version on, you'll need to add the `using static RestAssured.Client;` to get started. For versions 1.X.X, this was `using static RestAssuredNet.RestAssuredNet;`.
-
 Below you can find a long list of examples on how to use RestAssured.Net to write readable tests for your HTTP APIs. An even richer set of usage examples can be found in [the RestAssured.Net.Tests project](https://github.com/basdijkstra/rest-assured-net/tree/main/RestAssured.Net.Tests). The examples in that project double as acceptance tests for the library.
 
 # Getting started
 * Create a new test project using your testing framework of choice. RestAssured.Net targets **.NET 7**, **.NET 6** and **.NET Core 3.1**.
 * Add the latest [RestAssured.Net NuGet package](https://www.nuget.org/packages/RestAssured.Net) to your project
-* Add the following using directive to your test class: `using static RestAssured.Client;`
+* Add the following using directive to your test class: `using static RestAssured.Client;` (or `using static RestAssuredNet.RestAssuredNet;` when using version 1.X.X)
 * Write and run your tests!
 
 # Response verification
