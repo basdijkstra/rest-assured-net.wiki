@@ -574,7 +574,7 @@ public void ParameterizedGraphQLQueryCanBeSupplied()
     };
 
     GraphQLRequest request = new GraphQLRequestBuilder()
-        .WithQuery(this.parameterizedQuery)
+        .WithQuery(parameterizedQuery)
         .WithVariables(variables)
         .Build();
 
