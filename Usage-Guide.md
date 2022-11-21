@@ -575,6 +575,7 @@ public void ParameterizedGraphQLQueryCanBeSupplied()
 
     GraphQLRequest request = new GraphQLRequestBuilder()
         .WithQuery(parameterizedQuery)
+        .WithOperationName("getRocketData")
         .WithVariables(variables)
         .Build();
 
