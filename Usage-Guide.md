@@ -553,6 +553,41 @@ public void ObjectCanBeSerializedToXml()
 }
 ```
 
+## GraphQL support
+Next to support for 'plain' REST request payloads, RestAssured.Net also supports working with GraphQL APIs by means of the `GraphQLRequest` and `GraphQLRequestBuilder` objects:
+
+```csharp
+[Test]
+public void ParameterizedGraphQLQueryCanBeSupplied()
+{
+    string parameterizedQuery = @"query getRocketData($id: ID!)
+            {
+                rocket(id: $id) {
+                    name
+                    country
+                }
+            }";
+
+    Dictionary<string, object> variables = new Dictionary<string, object>
+    {
+        { "id", "falcon1" },
+    };
+
+    GraphQLRequest request = new GraphQLRequestBuilder()
+        .WithQuery(this.parameterizedQuery)
+        .WithVariables(variables)
+        .Build();
+
+    Given()
+    .GraphQL(request)
+    .When()
+    .Post("http://localhost:9876/graphql-with-variables")
+    .Then()
+    .StatusCode(200)
+    .Body("$.data.rocket.country", NHamcrest.Is.EqualTo("Republic of the Marshall Islands"));
+}
+```
+
 ## Using request specifications
 With request specifications, you can supply common characteristics of requests to make in your tests in a single place:
 
