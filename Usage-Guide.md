@@ -634,7 +634,7 @@ The test will use the scheme, host and port supplied in the request specificatio
 * If the endpoint passed to the method calling the endpoint (e.g., `Get()`) is passed a valid URI, the scheme, host and port set in the request specification will be ignored.
 * The hostname should be supplied **without** the scheme (http, https, etc.) to construct a valid URI.
 * Base paths can be supplied with or without a leading or trailing `/`.
-* Sensible defaults are used when no values are supplied: scheme defaults to `http`, hostname defaults to `localhost`, port defaults to `80`, base path defaults to an empty string.
+* Sensible defaults are used when no values are supplied: scheme defaults to `http`, hostname defaults to `localhost`, port defaults to `-1` (to ensure that the default for the set scheme will be used), base path defaults to an empty string.
 
 # Logging request details
 For debugging and exploratory testing purposes, you can log request details to the console:
