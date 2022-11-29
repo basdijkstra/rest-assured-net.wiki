@@ -363,22 +363,6 @@ public void MultipleQueryParametersCanBeSpecifiedUsingADictionary()
 }
 ```
 
-## Authorization details
-
-**Basic authorization**
-```csharp
-[Test]
-public void HeaderWithASingleValueCanBeSupplied()
-{
-    Given()
-    .BasicAuth("username", "password")
-    .When()
-    .Get("http://localhost:9876/basic-auth")
-    .Then()
-    .StatusCode(200);
-}
-```
-
 ## Specifying path parameters
 
 Similar to query parameters, you can add a path parameter either by string interpolation, string concatenation or a `StringBuilder`, but RestAssured.Net provides utility methods for improved readability here, too:
@@ -413,6 +397,22 @@ public void MultiplePathParameterCanBeSpecifiedUsingADictionary()
     .PathParams(pathParams)
     .When()
     .Get("http://localhost:9876/user/{{userid}}/account/{{accountid}}")
+    .Then()
+    .StatusCode(200);
+}
+```
+
+## Authorization details
+
+**Basic authorization**
+```csharp
+[Test]
+public void HeaderWithASingleValueCanBeSupplied()
+{
+    Given()
+    .BasicAuth("username", "password")
+    .When()
+    .Get("http://localhost:9876/basic-auth")
     .Then()
     .StatusCode(200);
 }
