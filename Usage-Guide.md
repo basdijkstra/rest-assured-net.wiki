@@ -324,6 +324,45 @@ public void HeaderWithASingleValueCanBeSupplied()
 ```
 You can also set headers as part of a [RequestSpecification](#using-request-specifications).
 
+## Specifying query parameters
+
+While you can add query parameters and their values to your tests by building the endpoint dynamically using string interpolation, string concatenation or even a `StringBuilder`, RestAssured.Net also provides two utility methods to make the process easier and your tests more readable:
+
+```csharp
+[Test]
+public void SingleQueryParameterCanBeSpecified()
+{
+    Given()
+    .QueryParam("name", "john")
+    .When()
+    .Get("http://localhost:9876/single-query-param")
+    .Then()
+    .StatusCode(200);
+}
+```
+The endpoint invoked here is `http://localhost:9876/single-query-param?name=john`.
+
+To add multiple query parameters, you can call `QueryParam()` multiple times, or pass a Dictionary to `QueryParams()`:
+
+```csharp
+[Test]
+public void MultipleQueryParametersCanBeSpecifiedUsingADictionary()
+{
+    Dictionary<string, object> queryParams = new Dictionary<string, object>
+    {
+        { "name", "john" },
+        { "id", 12345 },
+    };
+
+    Given()
+    .QueryParams(queryParams)
+    .When()
+    .Get("http://localhost:9876/multiple-query-params")
+    .Then()
+    .StatusCode(200);
+}
+```
+
 ## Authorization details
 
 **Basic authorization**
@@ -335,6 +374,45 @@ public void HeaderWithASingleValueCanBeSupplied()
     .BasicAuth("username", "password")
     .When()
     .Get("http://localhost:9876/basic-auth")
+    .Then()
+    .StatusCode(200);
+}
+```
+
+## Specifying path parameters
+
+Similar to query parameters, you can add a path parameter either by string interpolation, string concatenation or a `StringBuilder`, but RestAssured.Net provides utility methods for improved readability here, too:
+
+```csharp
+[Test]
+public void SinglePathParameterCanBeSpecified()
+{
+    Given()
+    .PathParam("userid", 1)
+    .When()
+    .Get("http://localhost:9876/user/{{userid}}")
+    .Then()
+    .StatusCode(200);
+}
+```
+To define the location of a path parameter, use the 'double handlebar' notation with a placeholder name that matches the one in the `PathParam()` definition. RestAssured.Net uses [Stubble](https://github.com/StubbleOrg/Stubble) to create the path, which is `http://localhost:9876/user/1` in this example.
+
+To define multiple path parameters, call `PathParam()` multiple times, or pass a Dictionary to `PathParams()`:
+
+```csharp
+[Test]
+public void MultiplePathParameterCanBeSpecifiedUsingADictionary()
+{
+    Dictionary<string, object> pathParams = new Dictionary<string, object>
+    {
+        { "userid", 1 },
+        { "accountid", "NL1234" },
+    };
+
+    Given()
+    .PathParams(pathParams)
+    .When()
+    .Get("http://localhost:9876/user/{{userid}}/account/{{accountid}}")
     .Then()
     .StatusCode(200);
 }
