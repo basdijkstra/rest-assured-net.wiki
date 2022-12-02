@@ -515,7 +515,7 @@ public void HttpsConnectionsCanBeUsed()
 }
 ```
 
-You can also disable SSL validation as part of a [RequestSpecification](#using-request-specifications).
+You can also disable SSL validation as part of a [RequestSpecification](#using-request-specifications), or globally through the static [RestAssuredConfiguration](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net/Configuration/RestAssuredConfiguration.cs).
 
 ## Payload
 
