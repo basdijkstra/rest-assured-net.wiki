@@ -690,6 +690,7 @@ public void CreateRequestSpecifications()
         .WithBasicAuth("username", "password")
         .WithOAuth2("this_is_my_token")
         .WithRelaxedHttpsValidation()
+        .WithRequestLogLevel(RequestLogLevel.All)
         .Build();
 }
 ```
@@ -732,6 +733,8 @@ public void RequestDetailsCanBeWrittenToStandardOutputForJson()
 This prints the endpoint, request headers and the request body to the console. Both JSON and XML will be pretty printed.
 
 Next to `Log().All()`, you can also use `Log().Endpoint()`, `Log().Headers()` and `Log().Body()` to print only part of the request details.
+
+You can also configure the request logging level as part of a [RequestSpecification](#using-request-specifications), or globally through the static [RestAssuredConfiguration](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net/Configuration/RestAssuredConfiguration.cs).
 
 # Logging response details
 For debugging and exploratory testing purposes, you can also log response details to the console:
