@@ -747,11 +747,13 @@ public void ResponseDetailsCanBeWrittenToStandardOutputForJson()
     .When()
     .Get("http://localhost:9876/log-json-response")
     .Then()
-    .Log().All()
+    .Log(ResponseLogLevel.All)
     .And()
     .StatusCode(200);
 }
 ```
-This prints the response status code, response headers and the response body to the console. Both JSON and XML will be pretty printed.
+This prints the response status code, response headers, the response body and the response time to the console. Both JSON and XML will be pretty printed.
 
-Next to `Log().All()`, you can also use `Log().Status()`, `Log().Headers()`, `Log().Body()` and `Log().Time()` to print only part of the response details.
+Other available response log levels are `ResponseLogLevel.Headers`, `ResponseLogLevel.Body` and `ResponseLogLevel.ResponseTime`.
+
+The `Log().All()`, `Log().Status()`, `Log().Headers()`, `Log().Body()` and `Log().Time()` methods are deprecated as of version 2.2.0 and will be removed in version 3.0.0.
