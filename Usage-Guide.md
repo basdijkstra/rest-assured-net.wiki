@@ -756,4 +756,6 @@ This prints the response status code, response headers, the response body and th
 
 Other available response log levels are `ResponseLogLevel.Headers`, `ResponseLogLevel.Body` and `ResponseLogLevel.ResponseTime`.
 
+You can also configure the response logging level globally through the static [RestAssuredConfiguration](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net/Configuration/RestAssuredConfiguration.cs).
+
 The `Log().All()`, `Log().Status()`, `Log().Headers()`, `Log().Body()` and `Log().Time()` methods are deprecated as of version 2.2.0 and will be removed in version 3.0.0.
