@@ -723,7 +723,7 @@ For debugging and exploratory testing purposes, you can log request details to t
 public void RequestDetailsCanBeWrittenToStandardOutputForJson()
 {
     Given()
-    .Log().All()
+    .Log(RequestLogLevel.All)
     .When()
     .Get("http://localhost:9876/log-json-response")
     .Then()
@@ -732,9 +732,11 @@ public void RequestDetailsCanBeWrittenToStandardOutputForJson()
 ```
 This prints the endpoint, request headers and the request body to the console. Both JSON and XML will be pretty printed.
 
-Next to `Log().All()`, you can also use `Log().Endpoint()`, `Log().Headers()` and `Log().Body()` to print only part of the request details.
+Other available request log levels are `RequestLogLevel.None`, `RequestLogLevel.Headers`, `RequestLogLevel.Body` and `RequestLogLevel.Endpoint`.
 
 You can also configure the request logging level as part of a [RequestSpecification](#using-request-specifications), or globally through the static [RestAssuredConfiguration](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net/Configuration/RestAssuredConfiguration.cs).
+
+The `Log().All()`, `Log().Endpoint()`, `Log().Headers()` and `Log().Body()` methods are deprecated as of version 2.2.0 and will be removed in version 3.0.0.
 
 # Logging response details
 For debugging and exploratory testing purposes, you can also log response details to the console:
@@ -754,7 +756,7 @@ public void ResponseDetailsCanBeWrittenToStandardOutputForJson()
 ```
 This prints the response status code, response headers, the response body and the response time to the console. Both JSON and XML will be pretty printed.
 
-Other available response log levels are `ResponseLogLevel.Headers`, `ResponseLogLevel.Body` and `ResponseLogLevel.ResponseTime`.
+Other available response log levels are `ResponseLogLevel.None`, `ResponseLogLevel.Headers`, `ResponseLogLevel.Body` and `ResponseLogLevel.ResponseTime`.
 
 You can also configure the response logging level globally through the static [RestAssuredConfiguration](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net/Configuration/RestAssuredConfiguration.cs).
 
