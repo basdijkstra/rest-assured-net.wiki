@@ -669,7 +669,7 @@ public void MultiPartFormDataWithDefaultControlNameCanBeSupplied()
     .StatusCode(201);
 }
 ```
-The default control name used in the multipart upload is `file`. If you require a different control name to be used, an overload of `MultiPart()` accepting two arguments, first the control name, then the file path, is available as well.
+The default control name used in the multipart upload is `file`. If you require a different control name to be used, a `MultiPart(string controlName, string fileName)` overload is available as well.
 
 ## GraphQL support
 Next to support for 'plain' REST request payloads, RestAssured.Net also supports working with GraphQL APIs by means of the `GraphQLRequest` and `GraphQLRequestBuilder` objects:
