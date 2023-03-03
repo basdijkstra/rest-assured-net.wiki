@@ -631,6 +631,46 @@ public void ObjectCanBeSerializedToXml()
 }
 ```
 
+## x-www-form-urlencoded form data
+If you need to uploaded x-www-form-urlencoded form data, you can do that using the `FormData()` method:
+
+```csharp
+[Test]
+public void FormDataCanBeSupplied()
+{
+    var formData = new[]
+    {
+        new KeyValuePair<string, string>("name", "John Doe"),
+        new KeyValuePair<string, string>("email", "johndoe@example.com"),
+    };
+
+    Given()
+    .FormData(formData)
+    .When()
+    .Post("http://localhost:9876/form-data")
+    .Then()
+    .StatusCode(201);
+}
+```
+The resulting request payload for this example will be `name=John+Doe&email=johndoe%40example.com`.
+
+## Multipart form data
+If you need to upload multipart form data (or in other words, upload a file), you can do that using the `MultiPart()` method:
+
+```csharp
+[Test]
+public void MultiPartFormDataWithDefaultControlNameCanBeSupplied()
+{
+    Given()
+    .MultiPart(@"C:\Users\Bas\some_file_to_upload.pdf")
+    .When()
+    .Post("http://localhost:9876/simple-multipart-form-data")
+    .Then()
+    .StatusCode(201);
+}
+```
+The default control name used in the multipart upload is `file`. If you require a different control name to be used, an overload of `MultiPart()` accepting two arguments, first the control name, then the file path, is available as well.
+
 ## GraphQL support
 Next to support for 'plain' REST request payloads, RestAssured.Net also supports working with GraphQL APIs by means of the `GraphQLRequest` and `GraphQLRequestBuilder` objects:
 
