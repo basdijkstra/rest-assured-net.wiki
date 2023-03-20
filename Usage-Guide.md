@@ -179,6 +179,26 @@ public void ObjectCanBeDeserializedFromJson()
     Assert.That(responseLocation.Places.Count, Is.EqualTo(2));
 }
 ```
+If you want to, you can also perform some assertions on the response before deserializing:
+
+```csharp
+[Test]
+public void ObjectCanBeDeserializedFromJsonAfterVerifications()
+{
+    Location responseLocation = (Location)Given()
+        .When()
+        .Get("http://localhost:9876/json-deserialization")
+        .Then()
+        .StatusCode(200)
+        .And()
+        .Extract()
+        .As(typeof(Location));
+
+    Assert.That(responseLocation.Country, Is.EqualTo("United States"));
+    Assert.That(responseLocation.Places?.Count, Is.EqualTo(2));
+}
+```
+
 ## Extracting values from the response
 ### Extracting JSON response body values
 
