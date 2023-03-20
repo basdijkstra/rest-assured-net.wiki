@@ -176,7 +176,7 @@ public void ObjectCanBeDeserializedFromJson()
     .As(typeof(Location));
 
     Assert.That(responseLocation.Country, Is.EqualTo("United States"));
-    Assert.That(responseLocation.Places.Count, Is.EqualTo(2));
+    Assert.That(responseLocation.Places?.Count, Is.EqualTo(2));
 }
 ```
 If you want to, you can also perform some assertions on the response before deserializing:
