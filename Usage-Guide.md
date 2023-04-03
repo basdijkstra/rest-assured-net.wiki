@@ -682,14 +682,18 @@ If you need to upload multipart form data (or in other words, upload a file), yo
 public void MultiPartFormDataWithDefaultControlNameCanBeSupplied()
 {
     Given()
-    .MultiPart(@"C:\Users\Bas\some_file_to_upload.pdf")
+    .MultiPart(new FileInfo(@"C:\Users\Bas\some_file_to_upload.pdf"))
     .When()
     .Post("http://localhost:9876/simple-multipart-form-data")
     .Then()
     .StatusCode(201);
 }
 ```
-The default control name used in the multipart upload is `file`. If you require a different control name to be used, a `MultiPart(string controlName, string fileName)` overload is available as well.
+The default control name used in the multipart upload is `file`, and the MIME type will be automatically determined based on the file extension. If you need to override either, you can do that by supplying the values using
+
+`public ExecutableRequest MultiPart(FileInfo fileName, string controlName = "file", MediaTypeHeaderValue? contentType = null)`
+
+When `contentType` is null, it will be automatically determined, if you want to supply it yourself, you can do so using using `MediaTypeHeaderValue.Parse("text/csv")`, for example.
 
 ## GraphQL support
 Next to support for 'plain' REST request payloads, RestAssured.Net also supports working with GraphQL APIs by means of the `GraphQLRequest` and `GraphQLRequestBuilder` objects:
