@@ -689,11 +689,7 @@ public void MultiPartFormDataWithDefaultControlNameCanBeSupplied()
     .StatusCode(201);
 }
 ```
-The default control name used in the multipart upload is `file`, and the MIME type will be automatically determined based on the file extension. If you need to override either, you can do that by supplying the values using
-
-`public ExecutableRequest MultiPart(FileInfo fileName, string controlName = "file", MediaTypeHeaderValue? contentType = null)`
-
-When `contentType` is null, it will be automatically determined, if you want to supply it yourself, you can do so using using `MediaTypeHeaderValue.Parse("text/csv")`, for example.
+The default control name used in the multipart upload is `file`, and the MIME type will be automatically determined based on the file extension. You can control these values by supplying them as arguments to `MultiPart()`. See [the tests](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net.Tests/MultiPartFormDataTests.cs) for examples.
 
 ## GraphQL support
 Next to support for 'plain' REST request payloads, RestAssured.Net also supports working with GraphQL APIs by means of the `GraphQLRequest` and `GraphQLRequestBuilder` objects:
