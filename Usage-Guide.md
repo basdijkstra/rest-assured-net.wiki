@@ -816,7 +816,12 @@ public void ResponseDetailsCanBeWrittenToStandardOutputForJson()
 ```
 This prints the response status code, response headers, the response body and the response time to the console. Both JSON and XML will be pretty printed.
 
-Other available response log levels are `ResponseLogLevel.None`, `ResponseLogLevel.Headers`, `ResponseLogLevel.Body` and `ResponseLogLevel.ResponseTime`.
+Other available response log levels are
+* `ResponseLogLevel.None` - logs no response details
+* `ResponseLogLevel.Headers` - logs the response status code and the response headers
+* `ResponseLogLevel.Body` - logs the response status code and the response body
+* `ResponseLogLevel.ResponseTime` - logs the response status code and the response round-trip time
+* `ResponseLogLevel.OnError` - logs the same as `ResponseLogLevel.All`, but only if the response status code is 4xx or 5xx
 
 You can also configure the response logging level globally through the static [RestAssuredConfiguration](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net/Configuration/RestAssuredConfiguration.cs).
 
