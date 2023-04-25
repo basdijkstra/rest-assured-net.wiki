@@ -822,6 +822,7 @@ Other available response log levels are
 * `ResponseLogLevel.Body` - logs the response status code and the response body
 * `ResponseLogLevel.ResponseTime` - logs the response status code and the response round-trip time
 * `ResponseLogLevel.OnError` - logs the same as `ResponseLogLevel.All`, but only if the response status code is 4xx or 5xx
+* `ResponseLogLevel.OnVerificationFailure` - logs the same as `ResponseLogLevel.All`, but only if a verification fails, i.e., when RestAssured.Net throws a `ResponseVerificationException`
 
 You can also configure the response logging level globally through the static [RestAssuredConfiguration](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net/Configuration/RestAssuredConfiguration.cs).
 
