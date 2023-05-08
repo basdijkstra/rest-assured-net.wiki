@@ -313,6 +313,8 @@ public void XmlResponseBodyMultipleElementsCanBeExtracted()
 }
 ```
 
+From version 2.6.0 onwards, you can also extract HTML response body elements in the same way. See [these tests](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net.Tests/ResponseHtmlValueExtractionTests.cs) for examples.
+
 ### Extracting response header values
 
 ```csharp
