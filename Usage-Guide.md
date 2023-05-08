@@ -236,6 +236,8 @@ public void ObjectCanBeDeserializedFromJsonAfterVerifications()
 }
 ```
 
+As of version 2.6.0, the method alias `DeserializeTo()` is available as well. It is functionally equivalent to the `As()` method. Choose whichever you feel is easier on the eyes.
+
 ## Extracting values from the response
 ### Extracting JSON response body values
 
@@ -276,7 +278,7 @@ public void JsonResponseBodyMultipleElementsCanBeExtracted()
 }
 ```
 
-### Extracting XML response body values
+### Extracting XML or HTML response body values
 
 You can extract singular values from an XML response body for later re-use using XPath:
 
