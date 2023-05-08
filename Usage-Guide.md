@@ -140,6 +140,8 @@ public void XmlResponseBodyElementStringValueCanBeVerifiedUsingNHamcrestMatcher(
 }
 ```
 
+From version 2.6.0 onwards, you can also use XPath to verify HTML response body elements. See [these tests](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net.Tests/ResponseBodyHtmlVerificationTests.cs) for examples.
+
 ## JSON schema validation
 A JSON response body can be validated against a JSON schema like this:
 
@@ -156,7 +158,42 @@ public void JsonSchemaCanBeSuppliedAndVerifiedAsString()
     .MatchesJsonSchema(jsonSchema);
 }
 ```
-The `jsonSchema` object can be supplied either as a string or as a `Newtonsoft.Json.Schema.JSchema` object. If supplied as a string, `MatchesJsonSchema` will throw a `ResponseVerificationException` if the schema cannot be parsed by Json.NET.
+The `jsonSchema` object can be supplied either as a string or as a `Newtonsoft.Json.Schema.JSchema` object. If supplied as a string, `MatchesJsonSchema()` will throw a `ResponseVerificationException` if the schema cannot be parsed by Json.NET.
+
+## XML schema and DTD validation
+An XML response body can be validated against an XSD like this:
+
+```csharp
+[Test]
+public void XmlSchemaCanBeSuppliedAndVerifiedAsString()
+{
+    Given()
+    .When()
+    .Get("http://localhost:9876/xml-schema-validation")
+    .Then()
+    .StatusCode(200)
+    .And()
+    .MatchesXsd(xmlSchema);
+}
+```
+
+The `xmlSchema` object can be supplied either as a string or as a `System.Xml.Schema.XmlSchemaSet` object. If supplied as a string, `MatchesXsd()` will throw a `ResponseVerificationException` if the schema cannot be parsed by System.Xml.
+
+Additionally, an XML response can be validated against inline DTDs, too:
+
+```csharp
+[Test]
+public void XmlResponseCanBeVerifiedAgainstInlineDtd()
+{
+    Given()
+    .When()
+    .Get("http://localhost:9876/matching-dtd-validation")
+    .Then()
+    .StatusCode(200)
+    .And()
+    .MatchesInlineDtd();
+}
+```
 
 ## Deserializing a response payload into a C# object
 RestAssured.Net supports deserialization of both JSON and XML response payloads into C# objects.
