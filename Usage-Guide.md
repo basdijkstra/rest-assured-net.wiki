@@ -201,8 +201,6 @@ RestAssured.Net supports deserialization of both JSON and XML response payloads 
 For JSON, RestAssured.Net uses [Json.NET](https://www.newtonsoft.com/json/help/html/Introduction.htm) as its deserializer.
 For XML, RestAssured.Net uses [System.Xml.Serializer](https://learn.microsoft.com/en-us/dotnet/api/system.xml.serialization.xmlserializer) as its deserializer.
 
-Selection of the deserializer is made based on the value of the response `Content-Type` header. If no appropriate deserializer can be determined, a `DeserializationException` is thrown.
-
 ```csharp
 [Test]
 public void ObjectCanBeDeserializedFromJson()
@@ -216,6 +214,14 @@ public void ObjectCanBeDeserializedFromJson()
     Assert.That(responseLocation.Places?.Count, Is.EqualTo(2));
 }
 ```
+By default, selection of the deserializer is made based on the value of the response `Content-Type` header. You can override this and force a specific deserializer to be used by passing in a second argument (useful when the API you're testing sends incorrect `Content-Type` header values, for example):
+
+```csharp
+.As(typeof(Location), DeserializeAs.Json)
+```
+
+If no appropriate deserializer can be determined, a `DeserializationException` is thrown.
+
 If you want to, you can also perform some assertions on the response before deserializing:
 
 ```csharp
