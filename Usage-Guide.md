@@ -102,9 +102,7 @@ public void JsonStringResponseBodyCanBeVerified()
 
 **Verifying individual element values**
 
-You can also select individual elements, or collections of elements, using either a JsonPath expression (for JSON responses) or an XPath expression (for XML responses).
-
-RestAssured.NET uses [Json.NET](https://www.newtonsoft.com/json/help/html/QueryJsonSelectTokenJsonPath.htm) or [System.Xml](https://learn.microsoft.com/en-us/dotnet/api/system.xml.xmldocument?view=net-6.0#Find) to evaluate these expressions. The evaluator is chosen based on the value of the response `Content-Type` header. If no appropriate evaluator can be determined, a `ResponseVerificationException` is thrown.
+You can also select individual elements, or collections of elements, using either a JsonPath expression (for JSON responses) or an XPath expression (for XML and HTML responses).
 
 These elements or element collections can then be verified using NHamcrest matchers. Here's a JSON example:
 
@@ -141,6 +139,14 @@ public void XmlResponseBodyElementStringValueCanBeVerifiedUsingNHamcrestMatcher(
 ```
 
 From version 2.6.0 onwards, you can also use XPath to verify HTML response body elements. See [these tests](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net.Tests/ResponseBodyHtmlVerificationTests.cs) for examples.
+
+RestAssured.NET uses [Json.NET](https://www.newtonsoft.com/json/help/html/QueryJsonSelectTokenJsonPath.htm) or [System.Xml](https://learn.microsoft.com/en-us/dotnet/api/system.xml.xmldocument?view=net-6.0#Find) to evaluate the expressions used to select elements from the response body. 
+
+By default, selection of the evaluator is made based on the value of the response `Content-Type` header. You can override this and force a specific evaluator to be used by passing in an additional argument to the `Body()` method (useful when the API you're testing sends incorrect `Content-Type` header values, for example):
+
+```csharp
+.Body("$.places[0].name", NHamcrest.Is.EqualTo("Beverly Hills"), VerifyAs.Json)
+```
 
 ## JSON schema validation
 A JSON response body can be validated against a JSON schema like this:
