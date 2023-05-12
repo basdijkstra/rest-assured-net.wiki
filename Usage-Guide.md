@@ -329,6 +329,14 @@ public void XmlResponseBodyMultipleElementsCanBeExtracted()
 
 From version 2.6.0 onwards, you can also extract HTML response body elements in the same way. See [these tests](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net.Tests/ResponseHtmlValueExtractionTests.cs) for examples.
 
+RestAssured.NET uses [Json.NET](https://www.newtonsoft.com/json/help/html/QueryJsonSelectTokenJsonPath.htm) or [System.Xml](https://learn.microsoft.com/en-us/dotnet/api/system.xml.xmldocument?view=net-6.0#Find) to evaluate the expressions used to extract elements from the response body. 
+
+By default, selection of the evaluator is made based on the value of the response `Content-Type` header. You can override this and force a specific evaluator to be used by passing in an additional argument to the `Body()` method (useful when the API you're testing sends incorrect `Content-Type` header values, for example):
+
+```csharp
+.Extract().Body("$.places[0].name", ExtractAs.Json)
+```
+
 ### Extracting response header values
 
 ```csharp
