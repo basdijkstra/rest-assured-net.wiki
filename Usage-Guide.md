@@ -483,9 +483,9 @@ public void MultiplePathParameterCanBeSpecifiedUsingADictionary()
 }
 ```
 
-## Authorization details
+## Authentication details
 
-**Basic authorization**
+**Basic authentication**
 ```csharp
 [Test]
 public void HeaderWithASingleValueCanBeSupplied()
@@ -499,12 +499,12 @@ public void HeaderWithASingleValueCanBeSupplied()
 }
 ```
 
-**OAuth2 tokens**
+**OAuth2 authentication tokens**
 ```csharp
     Given()
     .OAuth2("this_is_my_token")
 ```
-You can also set Basic and OAuth2 authorization details as part of a [RequestSpecification](#using-request-specifications).
+You can also set Basic and OAuth2 authentication details as part of a [RequestSpecification](#using-request-specifications).
 
 ## Cookies
 
