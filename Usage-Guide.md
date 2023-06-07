@@ -888,3 +888,51 @@ Other available response log levels are
 You can also configure the response logging level globally through the static [RestAssuredConfiguration](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net/Configuration/RestAssuredConfiguration.cs).
 
 The `Log().All()`, `Log().Status()`, `Log().Headers()`, `Log().Body()` and `Log().Time()` methods are deprecated as of version 2.2.0 and will be removed in version 3.0.0.
+
+# Logging when using xUnit
+By design, xUnit does not automatically print `Console.WriteLine()` and other print statements to the console. Since RestAssured.Net relies on `Console.WriteLine()` for logging request and response details, this means that you won't see anything in the console when you're using xUnit.
+
+Here's an example workaround that redirects logging statements to the console when using xUnit:
+
+```csharp
+public class ExampleXunitLoggingTest
+{
+    private readonly ITestOutputHelper output;
+
+    public ExampleXunitLoggingTest(ITestOutputHelper output)
+    {
+        this.output = output;
+    }
+
+    public class ConsoleWriter : StringWriter
+    {
+        private ITestOutputHelper output;
+
+        public ConsoleWriter(ITestOutputHelper output)
+        {
+            this.output = output;
+        }
+
+        public override void WriteLine(string? m)
+        {
+            output.WriteLine(m);
+        }
+    }
+
+    [Fact]
+    public void TestLogging()
+    {
+        Console.SetOut(new ConsoleWriter(output));
+
+        Given()
+            .Log(RequestLogLevel.All)
+        .When()
+            .Get("https://jsonplaceholder.typicode.com/users/1")
+        .Then()
+            .Log(ResponseLogLevel.All)
+        .And()
+            .StatusCode(200)
+            .Body("$.name", NHamcrest.Is.EqualTo("Leanne Graham"));
+    }
+}
+```
