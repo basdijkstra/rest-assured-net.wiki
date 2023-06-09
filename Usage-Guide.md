@@ -688,6 +688,12 @@ public void AnonymousObjectCanBeSerializedToJson()
 }
 ```
 
+If you need to use custom serialization settings, an overload to the `Body()` method taking a second argument of type [JsonSerializerSettings](https://www.newtonsoft.com/json/help/html/T_Newtonsoft_Json_JsonSerializerSettings.htm) is available:
+
+```csharp
+.Body(payloadObject, new JsonSerializerSettings())
+```
+
 ## Serializing an object into XML
 RestAssured.Net uses [System.Xml.Serializer](https://learn.microsoft.com/en-us/dotnet/api/system.xml.serialization.xmlserializer) as its XML serializer.
 
