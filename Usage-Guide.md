@@ -5,7 +5,7 @@ Below you can find a long list of examples on how to use RestAssured.Net to writ
 # Getting started
 * Create a new test project using your testing framework of choice. RestAssured.Net targets **.NET 6** and **.NET 7**. Support for **.NET 8** will be added as soon as it is released.
 * Add the latest [RestAssured.Net NuGet package](https://www.nuget.org/packages/RestAssured.Net) to your project
-* Add the following using directive to your test class: `using static RestAssured.Dsl;` (or `using static RestAssuredNet.RestAssuredNet;` when using version 1.x.x)
+* Add the following using directive to your test class: `using static RestAssured.Dsl;`
 * Write and run your tests!
 
 # Response verification
@@ -78,6 +78,21 @@ public void ResponseContentTypeHeaderCanBeVerified()
     .ContentType(NHamcrest.Contains.String("something"));
 ```
 
+## Response cookies
+You can verify the value of a response cookie (including secure and HTTP-only cookies) using an NHamcrest matcher:
+
+```csharp
+[Test]
+public void GenericCookieValueCanBeVerified()
+{
+    Given()
+    .When()
+    .Get("http://localhost:9876/response-with-generic-cookie")
+    .Then()
+    .Cookie("my_cookie", NHamcrest.Is.EqualTo("my_value"));
+}
+```
+
 ## Response body (elements)
 **Verifying the entire response body**
 
@@ -146,6 +161,37 @@ By default, selection of the evaluator is made based on the value of the respons
 
 ```csharp
 .Body("$.places[0].name", NHamcrest.Is.EqualTo("Beverly Hills"), VerifyAs.Json)
+```
+
+## Response times
+You can verify the response time of the API call (measured using a `System.Diagnostics.Stopwatch`) against an NHamcrest matcher like this:
+
+```csharp
+[Test]
+public void ResponseTimeCanBeVerified()
+{
+    Given()
+    .When()
+    .Get($"http://localhost:9876/delayed-response")
+    .Then()
+    .ResponseTime(NHamcrest.Is.GreaterThan(TimeSpan.FromMilliseconds(200)));
+}
+```
+
+## Response body length
+If you want to check that the response body length (calculated using the _actual_ response body, not the value of the `Content-Length` header) matches certain expectations, you can do that using an NHamcrest matcher:
+
+```csharp
+[Test]
+public void ResponseBodyLengthCanBeVerified()
+{
+    Given()
+    .When()
+    .Get("http://localhost:9876/json-response-body")
+    .Then()
+    .Log(RestAssured.Response.Logging.ResponseLogLevel.All)
+    .ResponseBodyLength(NHamcrest.Is.GreaterThan(25));
+}
 ```
 
 ## JSON schema validation
