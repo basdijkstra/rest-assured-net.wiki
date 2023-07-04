@@ -415,6 +415,22 @@ public void JsonResponseHeaderCanBeExtracted()
 }
 ```
 
+### Extracting response cookies
+
+You can extract the value of a response cookie (including secure and HTTP-only cookies) as a string:
+
+```csharp
+[Test]
+public void GenericCookieValueCanBeExtracted()
+{
+    string cookieValue = Given()
+        .When()
+        .Get("http://localhost:9876/response-with-generic-cookie")
+        .Then()
+        .Extract().Cookie("my_cookie");
+}
+```
+
 ### Extracting the entire response
 
 You can also get the entire response as an object of type `System.Net.Http.HttpResponseMessage`:
@@ -436,6 +452,11 @@ public void EntireResponseCanBeExtracted()
 ```
 
 # Request specification
+## HTTP verbs
+RestAssured.Net supports making HTTP calls using GET, POST, PUT, PATCH, DELETE, HEAD and OPTIONS. You can select the HTTP verb to be used by using the corresponding method (`Get()` for an HTTP GET, etc.).
+
+Alternatively (and this is especially useful when checking for Broken Function Level Authorization), you can use `Invoke(string endpoint, System.Net.Http.HttpMethod httpMethod)` to invoke an endpoint with a specific HTTP verb.
+
 ## Header values
 
 **Custom headers and their values**
@@ -516,12 +537,12 @@ public void SinglePathParameterCanBeSpecified()
     Given()
     .PathParam("userid", 1)
     .When()
-    .Get("http://localhost:9876/user/{{userid}}")
+    .Get("http://localhost:9876/user/[userid]")
     .Then()
     .StatusCode(200);
 }
 ```
-To define the location of a path parameter, use the 'double handlebar' notation with a placeholder name that matches the one in the `PathParam()` definition. RestAssured.Net uses [Stubble](https://github.com/StubbleOrg/Stubble) to create the path, which is `http://localhost:9876/user/1` in this example.
+To define the location of a path parameter, use a placeholder name that matches the one in the `PathParam()` definition and place it between square brackets (`[` and `]`). RestAssured.Net uses [Stubble](https://github.com/StubbleOrg/Stubble) to create the path, which is `http://localhost:9876/user/1` in this example.
 
 To define multiple path parameters, call `PathParam()` multiple times, or pass a Dictionary to `PathParams()`:
 
@@ -538,7 +559,7 @@ public void MultiplePathParameterCanBeSpecifiedUsingADictionary()
     Given()
     .PathParams(pathParams)
     .When()
-    .Get("http://localhost:9876/user/{{userid}}/account/{{accountid}}")
+    .Get("http://localhost:9876/user/[userid]/account/[accountid]")
     .Then()
     .StatusCode(200);
 }
