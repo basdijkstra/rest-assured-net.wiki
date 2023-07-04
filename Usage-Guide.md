@@ -1001,19 +1001,17 @@ public void ResponseDetailsCanBeWrittenToStandardOutputForJson()
     .StatusCode(200);
 }
 ```
-This prints the response status code, response headers, the response body and the response time to the console. Both JSON and XML will be pretty printed.
+This prints the response status code, response headers (including cookies), the response body and the response time to the console. Both JSON and XML will be pretty printed.
 
 Other available response log levels are
 * `ResponseLogLevel.None` - logs no response details
-* `ResponseLogLevel.Headers` - logs the response status code and the response headers
+* `ResponseLogLevel.Headers` - logs the response status code and the response headers (including cookies)
 * `ResponseLogLevel.Body` - logs the response status code and the response body
 * `ResponseLogLevel.ResponseTime` - logs the response status code and the response round-trip time
 * `ResponseLogLevel.OnError` - logs the same as `ResponseLogLevel.All`, but only if the response status code is 4xx or 5xx
 * `ResponseLogLevel.OnVerificationFailure` - logs the same as `ResponseLogLevel.All`, but only if a verification fails, i.e., when RestAssured.Net throws a `ResponseVerificationException`
 
 You can also configure the response logging level globally through the static [RestAssuredConfiguration](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net/Configuration/RestAssuredConfiguration.cs).
-
-The `Log().All()`, `Log().Status()`, `Log().Headers()`, `Log().Body()` and `Log().Time()` methods are deprecated as of version 2.2.0 and will be removed in version 3.0.0.
 
 # Logging when using xUnit
 By design, xUnit does not automatically print `Console.WriteLine()` and other print statements to the console. Since RestAssured.Net relies on `Console.WriteLine()` for logging request and response details, this means that you won't see anything in the console when you're using xUnit.
