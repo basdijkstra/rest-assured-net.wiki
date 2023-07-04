@@ -983,8 +983,6 @@ Other available request log levels are `RequestLogLevel.None`, `RequestLogLevel.
 
 You can also configure the request logging level as part of a [RequestSpecification](#using-request-specifications), or globally through the static [RestAssuredConfiguration](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net/Configuration/RestAssuredConfiguration.cs).
 
-The `Log().All()`, `Log().Endpoint()`, `Log().Headers()` and `Log().Body()` methods are deprecated as of version 2.2.0 and will be removed in version 3.0.0.
-
 # Logging response details
 For debugging and exploratory testing purposes, you can also log response details to the console:
 
