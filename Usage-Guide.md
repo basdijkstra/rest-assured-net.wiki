@@ -260,7 +260,7 @@ public void ObjectCanBeDeserializedFromJson()
     Location responseLocation = (Location)Given()
     .When()
     .Get("http://localhost:9876/json-deserialization")
-    .As(typeof(Location));
+    .DeserializeTo(typeof(Location));
 
     Assert.That(responseLocation.Country, Is.EqualTo("United States"));
     Assert.That(responseLocation.Places?.Count, Is.EqualTo(2));
@@ -269,7 +269,7 @@ public void ObjectCanBeDeserializedFromJson()
 By default, selection of the deserializer is made based on the value of the response `Content-Type` header. You can override this and force a specific deserializer to be used by passing in a second argument (useful when the API you're testing sends incorrect `Content-Type` header values, for example):
 
 ```csharp
-.As(typeof(Location), DeserializeAs.Json)
+.DeserializeTo(typeof(Location), DeserializeAs.Json)
 ```
 
 If no appropriate deserializer can be determined, a `DeserializationException` is thrown.
@@ -286,17 +286,32 @@ public void ObjectCanBeDeserializedFromJsonAfterVerifications()
         .Then()
         .StatusCode(200)
         .And()
-        .Extract()
-        .As(typeof(Location));
+        .DeserializeTo(typeof(Location));
 
     Assert.That(responseLocation.Country, Is.EqualTo("United States"));
     Assert.That(responseLocation.Places?.Count, Is.EqualTo(2));
 }
 ```
 
-As of version 2.6.0, the method alias `DeserializeTo()` is available as well. It is functionally equivalent to the `As()` method. Choose whichever you feel is easier on the eyes.
-
 ## Extracting values from the response
+
+### Extracting the entire response body
+
+You can extract the entire response body as a string:
+
+```csharp
+[Test]
+public void ResponseBodyCanBeExtracted()
+{
+    string responseBodyAsString = Given()
+        .When()
+        .Get($"{MOCK_SERVER_BASE_URL}/json-response-body")
+        .Then()
+        .StatusCode(200)
+        .Extract().Body();
+}
+```
+
 ### Extracting JSON response body values
 
 You can extract singular values from a JSON response body for later re-use using JsonPath:
