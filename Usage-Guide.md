@@ -293,6 +293,24 @@ public void ObjectCanBeDeserializedFromJsonAfterVerifications()
 }
 ```
 
+As of version 3.0.0, you can also pass in custom `Newtonsoft.Json.JsonSerializerSettings` when deserializing an object from JSON:
+
+```csharp
+[Test]
+public void CustomJsonSerializerSettingsCanBeSuppliedWhenDeserializing()
+{
+    JsonSerializerSettings jsonSerializerSettings = new JsonSerializerSettings();
+    jsonSerializerSettings.MissingMemberHandling = MissingMemberHandling.Error;
+    
+    Place place = (Place)Given()
+        .When()
+        .Get("http://localhost:9876/object-deserialization-custom-settings")
+        .Then()
+        .UsingJsonSerializerSettings(jsonSerializerSettings)
+        .DeserializeTo(typeof(Place));
+}
+```
+
 ## Extracting values from the response
 
 ### Extracting the entire response body
@@ -765,6 +783,32 @@ public void AnonymousObjectCanBeSerializedToJson()
     .Body(post)
     .When()
     .Post("http://localhost:9876/object-serialization")
+    .Then()
+    .StatusCode(201);
+}
+```
+
+As of version 3.0.0, you can also pass in custom `Newtonsoft.Json.JsonSerializerSettings` when serializing an object to JSON:
+
+```csharp
+[Test]
+public void CustomJsonSerializerSettingsCanBeSuppliedInTestBody()
+{
+    JsonSerializerSettings jsonSerializerSettings = new JsonSerializerSettings();
+    jsonSerializerSettings.DateFormatString = "yyyy-MM-dd";
+
+    var post = new
+    {
+        Id = 1,
+        Title = "My post title",
+        Date = new DateTime(1999, 12, 31, 23, 59, 59, 0),
+    };
+
+    Given()
+    .JsonSerializerSettings(jsonSerializerSettings)
+    .Body(post)
+    .When()
+    .Post("http://localhost:9876/object-serialization-custom-settings")
     .Then()
     .StatusCode(201);
 }
