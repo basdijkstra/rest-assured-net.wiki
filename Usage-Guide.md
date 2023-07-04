@@ -801,7 +801,7 @@ public void CustomJsonSerializerSettingsCanBeSuppliedInTestBody()
     {
         Id = 1,
         Title = "My post title",
-        Date = new DateTime(1999, 12, 31, 23, 59, 59, 0),
+        Date = new DateTime(1999, 12, 31, 23, 59, 59, 0),  // date will now show up as '1999-12-31' in the request
     };
 
     Given()
