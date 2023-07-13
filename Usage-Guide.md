@@ -210,7 +210,7 @@ public void JsonSchemaCanBeSuppliedAndVerifiedAsString()
     .MatchesJsonSchema(jsonSchema);
 }
 ```
-The `jsonSchema` object can be supplied either as a string or as a `Newtonsoft.Json.Schema.JSchema` object. If supplied as a string, `MatchesJsonSchema()` will throw a `ResponseVerificationException` if the schema cannot be parsed by Json.NET.
+The `jsonSchema` object can be supplied either as a string or as an `NJsonSchema.JsonSchema` object. If supplied as a string, `MatchesJsonSchema()` will throw a `ResponseVerificationException` if the schema cannot be parsed by NJsonSchema.
 
 ## XML schema and DTD validation
 An XML response body can be validated against an XSD like this:
@@ -936,7 +936,11 @@ public void CreateRequestSpecifications()
         .WithContentEncoding(Encoding.ASCII)
         .WithBasicAuth("username", "password")
         .WithOAuth2("this_is_my_token")
-        .WithRelaxedHttpsValidation()
+        .WithContentType("application/json")
+        .WithContentEncoding(Encoding.ASCII)
+        .WithDisabledSslCertificateValidation()
+        .WithJsonSerializerSettings(new JsonSerializerSettings())
+        .WithMaskingOfHeadersAndCookies(new List<string>(){ "SomeSensitiveHeaderName" })
         .WithRequestLogLevel(RequestLogLevel.All)
         .Build();
 }
@@ -1010,6 +1014,28 @@ Other available response log levels are
 * `ResponseLogLevel.OnVerificationFailure` - logs the same as `ResponseLogLevel.All`, but only if a verification fails, i.e., when RestAssured.Net throws a `ResponseVerificationException`
 
 You can also configure the response logging level globally through the static [RestAssuredConfiguration](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net/Configuration/RestAssuredConfiguration.cs).
+
+## Masking sensitive data when logging
+If you want to prevent certain sensitive header or cookie values from turning up in the logging, you can pass these as a `List<string>` argument to the `Log()` method for the request or response and their value will be replaced with `*****` in the logging:
+
+```csharp
+[Test]
+public void SingleSensitiveRequestHeaderIsMasked()
+{
+    Given()
+        .Log(RequestLogLevel.All, new List<string>() { "SensitiveRequestHeader" })
+        .And()
+        .Header("NonsensitiveRequestHeader", "This one is printed")
+        .Header("SensitiveRequestHeader", "This one is masked")
+        .When()
+        .Get("http://localhost:9876/masking-sensitive-data")
+        .Then()
+        .StatusCode(200);
+}
+```
+You can also specify a list of sensitive request headers and cookies in a `RequestSpecification`.
+
+For the response, use `.Log(ResponseLogLevel.All, new List<string>() { "SensitiveResponseHeader" })`, for example. You can also
 
 # Logging when using xUnit
 By design, xUnit does not automatically print `Console.WriteLine()` and other print statements to the console. Since RestAssured.Net relies on `Console.WriteLine()` for logging request and response details, this means that you won't see anything in the console when you're using xUnit.
