@@ -1035,7 +1035,23 @@ public void SingleSensitiveRequestHeaderIsMasked()
 ```
 You can also specify a list of sensitive request headers and cookies in a `RequestSpecification`.
 
-For the response, use `.Log(ResponseLogLevel.All, new List<string>() { "SensitiveResponseHeader" })`, for example. You can also
+For specifying which headers and cookies to mask when logging response details, use `.Log(ResponseLogLevel.All, new List<string>() { "SensitiveResponseHeader" })`.
+
+# Using a custom `HttpClient`
+In some cases, for example when writing tests for ASP.NET Core Web APIs, you'll need to use the `System.Net.Http.HttpClient` provided by the `WebApplicationFactory`. From RestAssured.Net 4.1.0 onwards, you can inject that `HttpClient` using an optional argument to the `Given()` method like this:
+
+```csharp
+public void UsingACustomHttpClient()
+{
+    var webAppFactory = new WebApplicationFactory<Program>();
+    var httpClient = webAppFactory.CreateDefaultClient();
+
+    Given(httpClient)
+        .When()
+        .Get("http://localhost:5154/weatherforecast")
+        .Then()
+        .StatusCode(HttpStatusCode.OK);
+}
 
 # Logging when using xUnit
 By design, xUnit does not automatically print `Console.WriteLine()` and other print statements to the console. Since RestAssured.Net relies on `Console.WriteLine()` for logging request and response details, this means that you won't see anything in the console when you're using xUnit.
