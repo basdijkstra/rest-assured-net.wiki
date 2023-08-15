@@ -1052,6 +1052,7 @@ public void UsingACustomHttpClient()
         .Then()
         .StatusCode(HttpStatusCode.OK);
 }
+```
 
 # Logging when using xUnit
 By design, xUnit does not automatically print `Console.WriteLine()` and other print statements to the console. Since RestAssured.Net relies on `Console.WriteLine()` for logging request and response details, this means that you won't see anything in the console when you're using xUnit.
