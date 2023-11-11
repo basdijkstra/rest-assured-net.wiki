@@ -544,6 +544,8 @@ public void MultipleQueryParametersCanBeSpecifiedUsingADictionary()
 }
 ```
 
+You can also set query parameters as part of a [RequestSpecification](#using-request-specifications).
+
 ## Specifying path parameters
 
 Similar to query parameters, you can add a path parameter either by string interpolation, string concatenation or a `StringBuilder`, but RestAssured.Net provides utility methods for improved readability here, too:
