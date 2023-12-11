@@ -864,7 +864,7 @@ public void FormDataCanBeSupplied()
 The resulting request payload for this example will be `name=John+Doe&email=johndoe%40example.com`.
 
 ## Multipart form data
-If you need to upload multipart form data (or in other words, upload a file), you can do that using the `MultiPart()` method:
+If you need to upload multipart form data, you can do that using the `MultiPart()` method:
 
 ```csharp
 [Test]
@@ -879,6 +879,8 @@ public void MultiPartFormDataWithDefaultControlNameCanBeSupplied()
 }
 ```
 The default control name used in the multipart upload is `file`, and the MIME type will be automatically determined based on the file extension. You can control these values by supplying them as arguments to `MultiPart()`. See [the tests](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net.Tests/MultiPartFormDataTests.cs) for examples.
+
+For other multipart data types, you can use the `MultiPart(string name, HttpContent content)` method for single data entities, or `MultiPart(Dictionary<string, HttpContent> content)` to add multiple entities in a single call. Again, the tests contain working examples.
 
 ## GraphQL support
 Next to support for 'plain' REST request payloads, RestAssured.Net also supports working with GraphQL APIs by means of the `GraphQLRequest` and `GraphQLRequestBuilder` objects:
