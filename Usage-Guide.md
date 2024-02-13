@@ -473,7 +473,7 @@ public void EntireResponseCanBeExtracted()
 ## HTTP verbs
 RestAssured.Net supports making HTTP calls using GET, POST, PUT, PATCH, DELETE, HEAD and OPTIONS. You can select the HTTP verb to be used by using the corresponding method (`Get()` for an HTTP GET, etc.).
 
-Alternatively (and this is especially useful when checking for Broken Function Level Authorization), you can use `Invoke(string endpoint, System.Net.Http.HttpMethod httpMethod)` to invoke an endpoint with a specific HTTP verb.
+Alternatively (and this is especially useful when checking for [Broken Function Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/)), you can use `Invoke(string endpoint, System.Net.Http.HttpMethod httpMethod)` to invoke an endpoint with a specific HTTP verb.
 
 ## Header values
 
