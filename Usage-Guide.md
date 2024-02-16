@@ -1078,21 +1078,6 @@ public class ExampleXunitLoggingTest
         this.output = output;
     }
 
-    public class ConsoleWriter : StringWriter
-    {
-        private ITestOutputHelper output;
-
-        public ConsoleWriter(ITestOutputHelper output)
-        {
-            this.output = output;
-        }
-
-        public override void WriteLine(string? m)
-        {
-            output.WriteLine(m);
-        }
-    }
-
     [Fact]
     public void TestLogging()
     {
@@ -1107,6 +1092,21 @@ public class ExampleXunitLoggingTest
         .And()
             .StatusCode(200)
             .Body("$.name", NHamcrest.Is.EqualTo("Leanne Graham"));
+    }
+}
+
+public class ConsoleWriter : StringWriter
+{
+    private ITestOutputHelper output;
+
+    public ConsoleWriter(ITestOutputHelper output)
+    {
+        this.output = output;
+    }
+
+    public override void WriteLine(string? m)
+    {
+        output.WriteLine(m);
     }
 }
 ```
