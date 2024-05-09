@@ -790,6 +790,25 @@ public void AnonymousObjectCanBeSerializedToJson()
 }
 ```
 
+and with records:
+
+```csharp
+private record BlogPostRecord(int id, string title, string body);
+
+[Test]
+public void RecordCanBeSerializedToJson()
+{
+    var post = new BlogPostRecord(this.blogPost.Id, this.blogPost.Title, this.blogPost.Body);
+
+    Given()
+        .Body(post)
+        .When()
+        .Post("http://localhost:9876/object-serialization")
+        .Then()
+        .StatusCode(201);
+}
+```
+
 As of version 3.0.0, you can also pass in custom `Newtonsoft.Json.JsonSerializerSettings` when serializing an object to JSON:
 
 ```csharp
@@ -837,6 +856,32 @@ public void ObjectCanBeSerializedToXml()
     .Post("http://localhost:9876/xml-serialization")
     .Then()
     .StatusCode(201);
+}
+```
+
+You can also serialize a C# record to XML. Please note that the record requires a parameterless constructor for this to work.
+
+```csharp
+public record BlogPostRecord(int id, string title, string body)
+{
+    public BlogPostRecord()
+        : this(0, string.Empty, string.Empty)
+    {
+    }
+}
+
+[Test]
+public void RecordCanBeSerializedToXml()
+{
+    var post = new BlogPostRecord(123, "My blog post title", "My blog post body");
+
+    Given()
+        .ContentType("application/xml")
+        .Body(post)
+        .When()
+        .Post("http://localhost:9876/xml-serialization-from-record")
+        .Then()
+        .StatusCode(201);
 }
 ```
 
