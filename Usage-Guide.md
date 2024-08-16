@@ -992,6 +992,7 @@ public void CreateRequestSpecifications()
         .WithDisabledSslCertificateValidation()
         .WithJsonSerializerSettings(new JsonSerializerSettings())
         .WithMaskingOfHeadersAndCookies(new List<string>(){ "SomeSensitiveHeaderName" })
+        .WithHttpCompletionOption(HttpCompletionOption.ResponseHeadersRead)
         .WithRequestLogLevel(RequestLogLevel.All)
         .Build();
 }
@@ -1087,6 +1088,14 @@ public void SingleSensitiveRequestHeaderIsMasked()
 You can also specify a list of sensitive request headers and cookies in a `RequestSpecification`.
 
 For specifying which headers and cookies to mask when logging response details, use `.Log(ResponseLogLevel.All, new List<string>() { "SensitiveResponseHeader" })`.
+
+# Working with server-sent events
+In some cases, such as when working with APIs that use server-sent events, it might be useful not to have to wait until the API provider closes the connection. You can tell RestAssured .Net to not wait for this by setting the `HttpCompletionOption` to `ResponseHeadersRead` (default is `ResponseContentRead`):
+
+```csharp
+Given()
+    .HttpCompletionOption(HttpCompletionOption.ResponseHeadersRead)
+```
 
 # Using a custom HttpClient
 In some cases, for example when writing tests for ASP.NET Core Web APIs, you'll need to use the `System.Net.Http.HttpClient` provided by the `WebApplicationFactory`. From RestAssured.Net 4.1.0 onwards, you can inject that `HttpClient` using an optional argument to the `Given()` method like this:
