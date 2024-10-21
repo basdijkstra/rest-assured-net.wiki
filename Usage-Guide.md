@@ -613,7 +613,7 @@ You can also set Basic and OAuth2 authentication details as part of a [RequestSp
     Given()
     .NtlmAuth()
 ```
-An overload is available that lets you set the username, password and domain yourself. All arguments default to an empty string.
+This will set NTLM authentication to the value of `System.Net.CredentialCache.DefaultNetworkCredentials`. An overload is available that lets you set the username, password and domain yourself. All arguments default to an empty string.
 
 ## Cookies
 
