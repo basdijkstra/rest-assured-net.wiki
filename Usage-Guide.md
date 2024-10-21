@@ -608,6 +608,13 @@ public void HeaderWithASingleValueCanBeSupplied()
 ```
 You can also set Basic and OAuth2 authentication details as part of a [RequestSpecification](#using-request-specifications).
 
+**NTLM authentication**
+```csharp
+    Given()
+    .NtlmAuth()
+```
+An overload is available that lets you set the username, password and domain yourself. All arguments default to an empty string.
+
 ## Cookies
 
 You can add a cookie to a request like this:
