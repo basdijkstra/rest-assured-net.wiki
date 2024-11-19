@@ -3,7 +3,7 @@ Welcome to the RestAssured.Net usage guide. RestAssured.Net is an idiomatic port
 Below you can find a long list of examples on how to use RestAssured.Net to write readable tests for your HTTP APIs. An even richer set of usage examples can be found in [the RestAssured.Net.Tests project](https://github.com/basdijkstra/rest-assured-net/tree/main/RestAssured.Net.Tests). The examples in that project double as acceptance tests for the library.
 
 # Getting started
-* Create a new test project using your testing framework of choice. RestAssured.Net targets **.NET 6**, **.NET 7** and **.NET 8**.
+* Create a new test project using your testing framework of choice. RestAssured.Net targets **.NET 6**, **.NET 7**, **.NET 8** and **.NET 9**.
 * Add the latest [RestAssured.Net NuGet package](https://www.nuget.org/packages/RestAssured.Net) to your project
 * Add the following using directive to your test class: `using static RestAssured.Dsl;`
 * Write and run your tests!
@@ -1000,7 +1000,7 @@ public void CreateRequestSpecifications()
         .WithJsonSerializerSettings(new JsonSerializerSettings())
         .WithMaskingOfHeadersAndCookies(new List<string>(){ "SomeSensitiveHeaderName" })
         .WithHttpCompletionOption(HttpCompletionOption.ResponseHeadersRead)
-        .WithRequestLogLevel(RequestLogLevel.All)
+        .WithLogConfiguration(new LogConfiguration())
         .Build();
 }
 ```
@@ -1025,43 +1025,32 @@ The test will use the scheme, host and port supplied in the request specificatio
 * Base paths can be supplied with or without a leading or trailing `/`.
 * Sensible defaults are used when no values are supplied: scheme defaults to `http`, hostname defaults to `localhost`, port defaults to `-1` (to ensure that the default for the set scheme will be used), base path defaults to an empty string.
 
-# Logging request details
-For debugging and exploratory testing purposes, you can log request details to the console:
+# Logging request and response details
+For debugging and exploratory testing purposes, you can log request and response details to the console:
 
 ```csharp
 [Test]
 public void RequestDetailsCanBeWrittenToStandardOutputForJson()
 {
+
+    var logConfig = new LogConfiguration {
+        RequestLogLevel = RequestLogLevel.All,
+        ResponseLogLevel = ResponseLogLevel.All,
+        SensitiveRequestHeadersAndCookies = new List<string>() { "SensitiveRequestHeader" },
+    }
+
     Given()
-    .Log(RequestLogLevel.All)
+    .Log(logConfig)
     .When()
     .Get("http://localhost:9876/log-json-response")
     .Then()
     .StatusCode(200);
 }
 ```
-This prints the endpoint, request headers and the request body to the console. Both JSON and XML will be pretty printed.
+For the request, this prints the endpoint, request headers and the request body to the console. Both JSON and XML will be pretty printed.
 
 Other available request log levels are `RequestLogLevel.None`, `RequestLogLevel.Headers`, `RequestLogLevel.Body` and `RequestLogLevel.Endpoint`.
 
-You can also configure the request logging level as part of a [RequestSpecification](#using-request-specifications), or globally through the static [RestAssuredConfiguration](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net/Configuration/RestAssuredConfiguration.cs).
-
-# Logging response details
-For debugging and exploratory testing purposes, you can also log response details to the console:
-
-```csharp
-[Test]
-public void ResponseDetailsCanBeWrittenToStandardOutputForJson()
-{
-    Given()
-    .When()
-    .Get("http://localhost:9876/log-json-response")
-    .Then()
-    .Log(ResponseLogLevel.All)
-    .And()
-    .StatusCode(200);
-}
-```
 This prints the response status code, response headers (including cookies), the response body and the response time to the console. Both JSON and XML will be pretty printed.
 
 Other available response log levels are
@@ -1072,17 +1061,23 @@ Other available response log levels are
 * `ResponseLogLevel.OnError` - logs the same as `ResponseLogLevel.All`, but only if the response status code is 4xx or 5xx
 * `ResponseLogLevel.OnVerificationFailure` - logs the same as `ResponseLogLevel.All`, but only if a verification fails, i.e., when RestAssured.Net throws a `ResponseVerificationException`
 
-You can also configure the response logging level globally through the static [RestAssuredConfiguration](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net/Configuration/RestAssuredConfiguration.cs).
+You can also configure the log configuration as part of a [RequestSpecification](#using-request-specifications), or globally through the static [RestAssuredConfiguration](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net/Configuration/RestAssuredConfiguration.cs).
 
 ## Masking sensitive data when logging
-If you want to prevent certain sensitive header or cookie values from turning up in the logging, you can pass these as a `List<string>` argument to the `Log()` method for the request or response and their value will be replaced with `*****` in the logging:
+If you want to prevent certain sensitive header or cookie values from turning up in the logging, you can pass these as a `List<string>` property in the `LogConfiguration` object for the request or response and their value will be replaced with `*****` in the logging:
 
 ```csharp
 [Test]
 public void SingleSensitiveRequestHeaderIsMasked()
 {
+    var logConfig = new LogConfiguration {
+        RequestLogLevel = RequestLogLevel.All,
+        ResponseLogLevel = ResponseLogLevel.All,
+        SensitiveRequestHeadersAndCookies = new List<string>() { "SensitiveRequestHeader" },
+    }
+
     Given()
-        .Log(RequestLogLevel.All, new List<string>() { "SensitiveRequestHeader" })
+        .Log(logConfig)
         .And()
         .Header("NonsensitiveRequestHeader", "This one is printed")
         .Header("SensitiveRequestHeader", "This one is masked")
@@ -1094,7 +1089,7 @@ public void SingleSensitiveRequestHeaderIsMasked()
 ```
 You can also specify a list of sensitive request headers and cookies in a `RequestSpecification`.
 
-For specifying which headers and cookies to mask when logging response details, use `.Log(ResponseLogLevel.All, new List<string>() { "SensitiveResponseHeader" })`.
+For specifying which headers and cookies to mask when logging response details, use the `SensitiveResponseHeadersAndCookies` property.
 
 # Working with server-sent events
 In some cases, such as when working with APIs that use server-sent events, it might be useful not to have to wait until the API provider closes the connection. You can tell RestAssured .Net to not wait for this by setting the `HttpCompletionOption` to `ResponseHeadersRead` (default is `ResponseContentRead`):
