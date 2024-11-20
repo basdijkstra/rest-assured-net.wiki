@@ -998,7 +998,6 @@ public void CreateRequestSpecifications()
         .WithContentEncoding(Encoding.ASCII)
         .WithDisabledSslCertificateValidation()
         .WithJsonSerializerSettings(new JsonSerializerSettings())
-        .WithMaskingOfHeadersAndCookies(new List<string>(){ "SomeSensitiveHeaderName" })
         .WithHttpCompletionOption(HttpCompletionOption.ResponseHeadersRead)
         .WithLogConfiguration(new LogConfiguration())
         .Build();
