@@ -523,7 +523,7 @@ public void SingleQueryParameterCanBeSpecified()
 ```
 The endpoint invoked here is `http://localhost:9876/single-query-param?name=john`.
 
-To add multiple query parameters, you can call `QueryParam()` multiple times, or pass a Dictionary to `QueryParams()`:
+To add multiple query parameters, you can call `QueryParam()` multiple times, or pass an object of type `IEnumerable<KeyValuePair<string, object>>` to `QueryParams()`:
 
 ```csharp
 [Test]
