@@ -527,12 +527,12 @@ To add multiple query parameters, you can call `QueryParam()` multiple times, or
 
 ```csharp
 [Test]
-public void MultipleQueryParametersCanBeSpecifiedUsingADictionary()
+public void MultipleQueryParametersCanBeSpecifiedUsingAListOfKeyValuePairs()
 {
-    Dictionary<string, object> queryParams = new Dictionary<string, object>
+    var queryParams = new List<KeyValuePair<string, object>>
     {
-        { "name", "john" },
-        { "id", 12345 },
+        new KeyValuePair<string, object>("name", "ny_name"),
+        new KeyValuePair<string, object>("id", "my_id"),
     };
 
     Given()
