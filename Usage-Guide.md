@@ -491,6 +491,41 @@ public void HeaderWithASingleValueCanBeSupplied()
 }
 ```
 
+```csharp
+[Test]
+public void MultipleHeadersCanBeSuppliedSeparately()
+{
+    Given()
+        .Header("header_one", "header_one_value")
+        .Header("header_two", "header_two_value")
+        .When()
+        .Get($"{MOCK_SERVER_BASE_URL}/multiple-headers")
+        .Then()
+        .StatusCode(200);
+}
+```
+
+```csharp
+[Test]
+public void MultipleHeadersCanBeSuppliedAsADictionary()
+{
+    var headers = new Dictionary<string, object>
+    {
+        { "header_one", "header_one_value" },
+        { "header_two", "header_two_value" },
+    };
+
+    Given()
+        .Headers(headers)
+        .When()
+        .Get($"{MOCK_SERVER_BASE_URL}/multiple-headers")
+        .Then()
+        .StatusCode(200);
+}
+```
+
+If you want to add header values to a request without them being validated and potentially converted or rejected, both `Header()` and `Headers()` provide an optional `validate` parameter that you can set to `false`.
+
 **Content-Type header and content encoding**
 ```csharp
     Given()
