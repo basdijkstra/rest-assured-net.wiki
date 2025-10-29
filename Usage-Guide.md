@@ -210,7 +210,12 @@ public void JsonSchemaCanBeSuppliedAndVerifiedAsString()
     .MatchesJsonSchema(jsonSchema);
 }
 ```
-The `jsonSchema` object can be supplied either as a string or as an `NJsonSchema.JsonSchema` object. If supplied as a string, `MatchesJsonSchema()` will throw a `ResponseVerificationException` if the schema cannot be parsed by NJsonSchema.
+The `jsonSchema` object can be supplied:
+* as a string containing the schema itself,
+* as a string pointing to the path where the schema can be found, or
+* as an `NJsonSchema.JsonSchema` object.
+
+If supplied as a string, `MatchesJsonSchema()` will throw a `ResponseVerificationException` if the schema cannot be parsed by NJsonSchema.
 
 ## XML schema and DTD validation
 An XML response body can be validated against an XSD like this:
