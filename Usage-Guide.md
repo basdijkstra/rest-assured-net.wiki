@@ -262,10 +262,10 @@ For XML, RestAssured.Net uses [System.Xml.Serializer](https://learn.microsoft.co
 [Test]
 public void ObjectCanBeDeserializedFromJson()
 {
-    Location responseLocation = (Location)Given()
+    Location responseLocation = Given()
     .When()
     .Get("http://localhost:9876/json-deserialization")
-    .DeserializeTo(typeof(Location));
+    .DeserializeTo<Location>();
 
     Assert.That(responseLocation.Country, Is.EqualTo("United States"));
     Assert.That(responseLocation.Places?.Count, Is.EqualTo(2));
@@ -274,7 +274,7 @@ public void ObjectCanBeDeserializedFromJson()
 By default, selection of the deserializer is made based on the value of the response `Content-Type` header. You can override this and force a specific deserializer to be used by passing in a second argument (useful when the API you're testing sends incorrect `Content-Type` header values, for example):
 
 ```csharp
-.DeserializeTo(typeof(Location), DeserializeAs.Json)
+.DeserializeTo<Location>(DeserializeAs.Json)
 ```
 
 If no appropriate deserializer can be determined, a `DeserializationException` is thrown.
@@ -285,13 +285,13 @@ If you want to, you can also perform some assertions on the response before dese
 [Test]
 public void ObjectCanBeDeserializedFromJsonAfterVerifications()
 {
-    Location responseLocation = (Location)Given()
+    Location responseLocation = Given()
         .When()
         .Get("http://localhost:9876/json-deserialization")
         .Then()
         .StatusCode(200)
         .And()
-        .DeserializeTo(typeof(Location));
+        .DeserializeTo<Location>();
 
     Assert.That(responseLocation.Country, Is.EqualTo("United States"));
     Assert.That(responseLocation.Places?.Count, Is.EqualTo(2));
@@ -307,12 +307,12 @@ public void CustomJsonSerializerSettingsCanBeSuppliedWhenDeserializing()
     JsonSerializerSettings jsonSerializerSettings = new JsonSerializerSettings();
     jsonSerializerSettings.MissingMemberHandling = MissingMemberHandling.Error;
     
-    Place place = (Place)Given()
+    Place place = Given()
         .When()
         .Get("http://localhost:9876/object-deserialization-custom-settings")
         .Then()
         .UsingJsonSerializerSettings(jsonSerializerSettings)
-        .DeserializeTo(typeof(Place));
+        .DeserializeTo<Place>();
 }
 ```
 
