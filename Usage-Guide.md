@@ -3,7 +3,7 @@ Welcome to the RestAssured.Net usage guide. RestAssured.Net is an idiomatic port
 Below you can find a long list of examples on how to use RestAssured.Net to write readable tests for your HTTP APIs. An even richer set of usage examples can be found in [the RestAssured.Net.Tests project](https://github.com/basdijkstra/rest-assured-net/tree/main/RestAssured.Net.Tests). The examples in that project double as acceptance tests for the library.
 
 # Getting started
-* Create a new test project using your testing framework of choice. RestAssured.Net targets **.NET 6**, **.NET 7**, **.NET 8** and **.NET 9**.
+* Create a new test project using your testing framework of choice. RestAssured.Net targets **.NET 8**, **.NET 9** and **.NET 10**.
 * Add the latest [RestAssured.Net NuGet package](https://www.nuget.org/packages/RestAssured.Net) to your project
 * Add the following using directive to your test class: `using static RestAssured.Dsl;`
 * Write and run your tests!
@@ -320,7 +320,7 @@ public void CustomJsonSerializerSettingsCanBeSuppliedWhenDeserializing()
 
 ### Extracting the entire response body
 
-You can extract the entire response body as a string:
+You can extract the entire response body as a string, a byte array or a `Stream`:
 
 ```csharp
 [Test]
@@ -331,7 +331,7 @@ public void ResponseBodyCanBeExtracted()
         .Get($"{MOCK_SERVER_BASE_URL}/json-response-body")
         .Then()
         .StatusCode(200)
-        .Extract().Body();
+        .Extract().BodyAsString();  // or BodyAsByteArray() or BodyAsStream()
 }
 ```
 
@@ -1157,6 +1157,13 @@ public void UsingACustomHttpClient()
 The repository contains [an example service](https://github.com/basdijkstra/rest-assured-net/tree/main/RestAssured.Net.DemoService) and [corresponding tests](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net.Tests/CustomHttpClientTests.cs) to demonstrate the use of this feature.
 
 More background information about this feature can also be found in [this blog post](https://www.ontestautomation.com/using-a-custom-httpclient-in-rest-assured-net/).
+
+# Logging
+## Custom loggers
+As of version 5.0.0, you can inject a custom logger to log request and response details to your output of choice. By default, details will be logged to the standard output (i.e., the console). To create a custom logger, all you need to do is create a custom logger that implements `IRestAssuredNetLogger`, and pass that as a parameter to the `Given()` method. Examples of how to use this can be found in the `LoggingWithCustomLoggerTests` tests class.
+
+## Custom error messages
+All response verification methods, such as `Body()`, `Header()`, etc., take an optional `errorMessage` paramater that you can use to pass in custom error messages. You can also inject expected and actual values into those messages using `[expected]` and `[actual]` placeholders. See the `ResponseStatusCodeVerificationTests` class for examples.
 
 # Logging when using xUnit
 By design, xUnit does not automatically print `Console.WriteLine()` and other print statements to the console. Since RestAssured.Net relies on `Console.WriteLine()` for logging request and response details, this means that you won't see anything in the console when you're using xUnit.
