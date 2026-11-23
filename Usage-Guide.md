@@ -1161,37 +1161,24 @@ RestAssured.Net uses your client as is and never changes it. You remain responsi
 
   | Feature | Behavior with your own client |
   |---|---|
-  | Headers, authentication (`BasicAuth`, `OAuth2`), request bodies, query and path parameters, form data,
-  multipart | Work as usual. |
-  | `RequestSpecification` (base URI, base path, headers, content type, etc.) | Works as usual, except for proxy
-  and SSL settings (see below). |
+  | Headers, authentication (`BasicAuth`, `OAuth2`), request bodies, query and path parameters, form data, multipart | Work as usual. |
+  | `RequestSpecification` (base URI, base path, headers, content type, etc.) | Works as usual, except for proxy and SSL settings (see below). |
   | Your client's `DefaultRequestHeaders` | Sent along with the headers set in the test. |
-  | Timeouts (`.Timeout()`, `WithTimeout()`) | Applied per request, without changing your client. Your client's
-  own `Timeout` also still applies, so the shorter of the two wins. If no timeout is set in the test or
-  specification, your client's timeout applies, and the error message names that timeout. |
-  | Request cookies (`.Cookie(...)`) | Sent in a `Cookie` header, using the usual rules (domain, path, `Secure`
-  cookies only over HTTPS, expired cookies left out). Cookies your client sends itself through its own
-  `CookieContainer` are sent as well. |
-  | Response cookies (`.Cookie(...)` in `Then()`, `Extract().Cookie(...)`) | Read from the `Set-Cookie` headers
-  of the final response. |
+  | Timeouts (`.Timeout()`, `WithTimeout()`) | Applied per request, without changing your client. Your client's own `Timeout` also still applies, so the shorter of the two wins. If no timeout is set in the test or specification, your client's timeout applies, and the error message names that timeout. |
+  | Request cookies (`.Cookie(...)`) | Sent in a `Cookie` header, using the usual rules (domain, path, `Secure` cookies only over HTTPS, expired cookies left out). Cookies your client sends itself through its own `CookieContainer` are sent as well. |
+  | Response cookies (`.Cookie(...)` in `Then()`, `Extract().Cookie(...)`) | Read from the `Set-Cookie` headers of the final response. |
   | Logging, response verification and extraction | Work as usual. |
   | `HttpCompletionOption` | Works as usual. |
 
   ### Not supported: proxy, SSL and NTLM
 
-  These settings belong to the handler a client was created with, so REST Assured.NET can't apply them to your
-  client. Configure them on your client's handler instead: `HttpClientHandler.Proxy`,
-  `HttpClientHandler.ServerCertificateCustomValidationCallback` and `HttpClientHandler.Credentials`.
+  These settings belong to the handler a client was created with, so REST Assured.NET can't apply them to your client. Configure them on your client's handler instead: `HttpClientHandler.Proxy`, `HttpClientHandler.ServerCertificateCustomValidationCallback` and `HttpClientHandler.Credentials`.
 
   | Setting | Set in the test | Set in a `RequestSpecification` or in `RestAssuredConfig` |
   |---|---|---|
-  | Proxy: `.Proxy()` / `WithProxy()` | Throws a `RequestCreationException`; the request is not sent. | Ignored,
-  with a warning in the log. |
-  | Disabling SSL certificate validation: `.DisableSslCertificateValidation()` /
-  `WithDisabledSslCertificateValidation()` / `RestAssuredConfig.DisableSslCertificateValidation` | Throws a
-  `RequestCreationException`; the request is not sent. | Ignored, with a warning in the log. |
-  | NTLM authentication: `.NtlmAuth()` | Throws a `RequestCreationException`; the request is not sent. | Not
-  applicable. |
+  | Proxy: `.Proxy()` / `WithProxy()` | Throws a `RequestCreationException`; the request is not sent. | Ignored, with a warning in the log. |
+  | Disabling SSL certificate validation: `.DisableSslCertificateValidation()` / `WithDisabledSslCertificateValidation()` / `RestAssuredConfig.DisableSslCertificateValidation` | Throws a `RequestCreationException`; the request is not sent. | Ignored, with a warning in the log. |
+  | NTLM authentication: `.NtlmAuth()` | Throws a `RequestCreationException`; the request is not sent. | Not applicable. |
 
   The warning is always written, regardless of the configured log level. It goes to the logger passed to
   `Given(logger, httpClient)` (or set in the specification or the global configuration), and otherwise to the
@@ -1199,13 +1186,13 @@ RestAssured.Net uses your client as is and never changes it. You remain responsi
 
   ### Known limitations
 
-  - **`HttpClient.BaseAddress` is not used.** REST Assured.NET builds the full request URL itself, so a relative
+  - **`HttpClient.BaseAddress` is not used.** RestAssured.Net builds the full request URL itself, so a relative
   endpoint without a `RequestSpecification` fails with `RequestCreationException: Supplied request
   specification is null.`, even if your client has a `BaseAddress`. Use absolute URLs, or set the base URI in a
   `RequestSpecification` with `WithBaseUri(...)`. Keep this in mind with `WebApplicationFactory`, whose clients
   come with a `BaseAddress`.
   - **Cookies set during a redirect are not available.** If your client follows redirects itself, cookies set on
-  an intermediate redirect response end up in your client's own `CookieContainer`, where REST Assured.NET can't
+  an intermediate redirect response end up in your client's own `CookieContainer`, where RestAssured.NET can't
   see them. Cookies set by the final response work as usual.
 
 The repository contains [an example service](https://github.com/basdijkstra/rest-assured-net/tree/main/RestAssured.Net.DemoService) and [corresponding tests](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net.Tests/CustomHttpClientTests.cs) to demonstrate the use of this feature.
