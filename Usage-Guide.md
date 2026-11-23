@@ -3,7 +3,7 @@ Welcome to the RestAssured.Net usage guide. RestAssured.Net is an idiomatic port
 Below you can find a long list of examples on how to use RestAssured.Net to write readable tests for your HTTP APIs. An even richer set of usage examples can be found in [the RestAssured.Net.Tests project](https://github.com/basdijkstra/rest-assured-net/tree/main/RestAssured.Net.Tests). The examples in that project double as acceptance tests for the library.
 
 # Getting started
-* Create a new test project using your testing framework of choice. RestAssured.Net targets **.NET 8**, **.NET 9** and **.NET 10**.
+* Create a new test project using your testing framework of choice. RestAssured.Net targets **.NET 8**, **.NET 9**, **.NET 10** and **.NET 11**.
 * Add the latest [RestAssured.Net NuGet package](https://www.nuget.org/packages/RestAssured.Net) to your project
 * Add the following using directive to your test class: `using static RestAssured.Dsl;`
 * Write and run your tests!
@@ -1139,7 +1139,7 @@ Given()
 ```
 
 # Using a custom HttpClient
-In some cases, for example when writing tests for ASP.NET Core Web APIs, you'll need to use the `System.Net.Http.HttpClient` provided by the `WebApplicationFactory`. From RestAssured.Net 4.1.0 onwards, you can inject that `HttpClient` using an optional argument to the `Given()` method like this:
+From RestAssured.Net 4.1.0 onwards, you can pass your own `HttpClient`, for example a client created by `WebApplicationFactory` for in-process integration tests:
 
 ```csharp
 public void UsingACustomHttpClient()
@@ -1154,9 +1154,61 @@ public void UsingACustomHttpClient()
         .StatusCode(HttpStatusCode.OK);
 }
 ```
-The repository contains [an example service](https://github.com/basdijkstra/rest-assured-net/tree/main/RestAssured.Net.DemoService) and [corresponding tests](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net.Tests/CustomHttpClientTests.cs) to demonstrate the use of this feature.
 
-More background information about this feature can also be found in [this blog post](https://www.ontestautomation.com/using-a-custom-httpclient-in-rest-assured-net/).
+RestAssured.Net uses your client as is and never changes it. You remain responsible for creating, configuring and disposing it.
+
+### Supported
+
+  | Feature | Behavior with your own client |
+  |---|---|
+  | Headers, authentication (`BasicAuth`, `OAuth2`), request bodies, query and path parameters, form data,
+  multipart | Work as usual. |
+  | `RequestSpecification` (base URI, base path, headers, content type, etc.) | Works as usual, except for proxy
+  and SSL settings (see below). |
+  | Your client's `DefaultRequestHeaders` | Sent along with the headers set in the test. |
+  | Timeouts (`.Timeout()`, `WithTimeout()`) | Applied per request, without changing your client. Your client's
+  own `Timeout` also still applies, so the shorter of the two wins. If no timeout is set in the test or
+  specification, your client's timeout applies, and the error message names that timeout. |
+  | Request cookies (`.Cookie(...)`) | Sent in a `Cookie` header, using the usual rules (domain, path, `Secure`
+  cookies only over HTTPS, expired cookies left out). Cookies your client sends itself through its own
+  `CookieContainer` are sent as well. |
+  | Response cookies (`.Cookie(...)` in `Then()`, `Extract().Cookie(...)`) | Read from the `Set-Cookie` headers
+  of the final response. |
+  | Logging, response verification and extraction | Work as usual. |
+  | `HttpCompletionOption` | Works as usual. |
+
+  ### Not supported: proxy, SSL and NTLM
+
+  These settings belong to the handler a client was created with, so REST Assured.NET can't apply them to your
+  client. Configure them on your client's handler instead: `HttpClientHandler.Proxy`,
+  `HttpClientHandler.ServerCertificateCustomValidationCallback` and `HttpClientHandler.Credentials`.
+
+  | Setting | Set in the test | Set in a `RequestSpecification` or in `RestAssuredConfig` |
+  |---|---|---|
+  | Proxy: `.Proxy()` / `WithProxy()` | Throws a `RequestCreationException`; the request is not sent. | Ignored,
+  with a warning in the log. |
+  | Disabling SSL certificate validation: `.DisableSslCertificateValidation()` /
+  `WithDisabledSslCertificateValidation()` / `RestAssuredConfig.DisableSslCertificateValidation` | Throws a
+  `RequestCreationException`; the request is not sent. | Ignored, with a warning in the log. |
+  | NTLM authentication: `.NtlmAuth()` | Throws a `RequestCreationException`; the request is not sent. | Not
+  applicable. |
+
+  The warning is always written, regardless of the configured log level. It goes to the logger passed to
+  `Given(logger, httpClient)` (or set in the specification or the global configuration), and otherwise to the
+  console.
+
+  ### Known limitations
+
+  - **`HttpClient.BaseAddress` is not used.** REST Assured.NET builds the full request URL itself, so a relative
+  endpoint without a `RequestSpecification` fails with `RequestCreationException: Supplied request
+  specification is null.`, even if your client has a `BaseAddress`. Use absolute URLs, or set the base URI in a
+  `RequestSpecification` with `WithBaseUri(...)`. Keep this in mind with `WebApplicationFactory`, whose clients
+  come with a `BaseAddress`.
+  - **Cookies set during a redirect are not available.** If your client follows redirects itself, cookies set on
+  an intermediate redirect response end up in your client's own `CookieContainer`, where REST Assured.NET can't
+  see them. Cookies set by the final response work as usual.
+
+The repository contains [an example service](https://github.com/basdijkstra/rest-assured-net/tree/main/RestAssured.Net.DemoService) and [corresponding tests](https://github.com/basdijkstra/rest-assured-net/blob/main/RestAssured.Net.Tests/CustomHttpClientTests.cs) to demonstrate the use of this feature.
 
 # Logging
 ## Custom loggers
